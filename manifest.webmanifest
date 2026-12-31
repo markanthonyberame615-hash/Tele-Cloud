@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Tele-Cloud",
+  "short_name": "Tele-Cloud",
+  "description": "Your Tele-Cloud Infinity Storage",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1b33",
+  "theme_color": "#1e78c2",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "./icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
