@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tele-Cloud</title>
+<meta name="description" content="Your Tele-Cloud Infinity Storage">
+<meta name="theme-color" content="#1e78c2">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tele-Cloud">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%229%22%20fill%3D%22%23229ed9%22/%3E%3Cpath%20d%3D%22M9%2025.5a6.5%206.5%200%200%201-1-12.9A9%209%200%200%201%2025%2011a7.3%207.3%200%200%201-1%2014.5z%22%20style%3D%22fill%3A%23fff%3Bstroke%3Anone%22/%3E%3Cpath%20d%3D%22M22.5%2011.5%208.8%2017l4.4%201.7%201.4%204.6%202.5-3%203.6%202.6z%22%20style%3D%22fill%3A%231e88d8%3Bstroke%3Anone%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f6fb;--ink:#14213a;--muted:#6b7a93;--line:#e3e9f3;--blue:#2481cc;--blue-d:#1b6aa9;--tint:#e9f4fd;--navy:#0d1b33;--red:#d64545}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+:focus-visible{outline:3px solid #8cc8f2;outline-offset:2px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:11px;padding:10px 16px;font-weight:650;background:none}
+.primary{background:var(--blue);color:#fff}.primary:hover{background:var(--blue-d)}
+.ghost{border-color:var(--line);background:#fff}.ghost:hover{border-color:#b6d5ee}
+.logo{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,#37aee2,#1e78c2);display:grid;place-items:center;color:#fff}
+.brand{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.4px}
+
+/* ---------- Sign-in ---------- */
+.auth{min-height:100vh;display:grid;grid-template-columns:1.05fr 1fr}
+.hero{background:radial-gradient(circle at 15% 15%,#1f5f96 0,transparent 45%),radial-gradient(circle at 90% 95%,#17497a 0,transparent 50%),var(--navy);color:#fff;padding:48px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.hero h1{font-size:clamp(30px,3.4vw,46px);line-height:1.12;letter-spacing:-1.4px;margin:0 0 16px;max-width:12em}
+.hero p{color:#bcd0ea;line-height:1.6;max-width:34em;margin:0}
+.points{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:15px}
+.points li{display:flex;align-items:center;gap:13px;color:#dce8f8}
+.points span{width:38px;height:38px;border-radius:11px;background:#ffffff14;border:1px solid #ffffff22;display:grid;place-items:center}
+.plane{position:absolute;right:-40px;top:60px;width:300px;height:300px;stroke-width:.35;opacity:.14}
+.hero small{color:#8ea7c8}
+.formside{display:grid;place-items:center;padding:36px 20px}
+.card{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:0 24px 60px #14213a14}
+.card h2{margin:0 0 6px;font-size:23px;letter-spacing:-.6px}
+.card .sub{margin:0 0 22px;color:var(--muted);line-height:1.5}
+.steps{display:flex;gap:6px;margin-bottom:22px}
+.steps i{height:4px;flex:1;border-radius:9px;background:var(--line)}
+.steps i.on{background:var(--blue)}
+label{display:block;font-size:12.5px;font-weight:700;margin:0 0 6px}
+.input{width:100%;padding:12px 13px;border:1px solid var(--line);border-radius:11px;background:#fbfcfe;margin-bottom:15px}
+.input:focus{border-color:var(--blue);background:#fff;outline:3px solid var(--tint)}
+.check{display:flex;gap:9px;align-items:flex-start;font-weight:500;color:var(--muted);margin:2px 0 18px;line-height:1.45}
+.full{width:100%;padding:13px}
+.tg{background:linear-gradient(135deg,#2ea6de,#1e78c2);color:#fff;box-shadow:0 10px 22px #2481cc40}
+.tg:hover{filter:brightness(1.05)}
+.help{margin-top:18px;font-size:12.5px;color:var(--muted);line-height:1.6}
+.help summary{cursor:pointer;color:var(--blue);font-weight:700}
+.help a{color:var(--blue)}
+.error{background:#fdeeee;color:#a12f2f;border:1px solid #f5caca;border-radius:11px;padding:11px 13px;margin-bottom:16px;line-height:1.45;font-size:13px}
+.back{display:block;margin:14px auto 0;border:0;background:none;color:var(--muted);font-weight:650}
+
+/* ---------- App ---------- */
+.app{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:#fff;border-right:1px solid var(--line);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.nav{display:grid;gap:4px}
+.nav button{display:flex;align-items:center;gap:12px;border:0;background:none;padding:11px 13px;border-radius:11px;color:var(--muted);font-weight:650;text-align:left;white-space:nowrap}
+.nav button:hover{background:#f4f7fc;color:var(--ink)}
+.nav button.active{background:var(--tint);color:var(--blue-d)}
+.usage{margin-top:auto;background:var(--navy);color:#fff;border-radius:16px;padding:16px}
+.usage b{display:block;font-size:22px;margin:4px 0}
+.usage small{color:#a9bfdd;line-height:1.5}
+main{padding:20px 32px 40px;min-width:0}
+.topbar{display:flex;gap:14px;align-items:center;margin-bottom:28px}
+.searchbox{flex:1;max-width:460px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 13px;color:var(--muted)}
+.searchbox:focus-within{border-color:var(--blue)}
+.searchbox input{border:0;outline:0;padding:11px 0;width:100%;background:none}
+.user{margin-left:auto;display:flex;align-items:center;gap:10px}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#37aee2,#1e78c2);color:#fff;display:grid;place-items:center;font-weight:800}
+.who{line-height:1.3;max-width:170px;overflow:hidden;white-space:nowrap}
+.who b,.who small{display:block;overflow:hidden;text-overflow:ellipsis}.who small{color:var(--muted)}
+.pagehead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+.pagehead h1{margin:6px 0 0;font-size:27px;letter-spacing:-.8px}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;font-size:12.5px;color:var(--muted)}
+.crumbs button{border:0;background:none;padding:0;color:var(--blue);font-weight:700}
+.actions{display:flex;gap:9px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:28px}
+.stat{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}
+.ico{width:42px;height:42px;border-radius:12px;background:var(--tint);color:var(--blue-d);display:grid;place-items:center;flex:none}
+.stat b{display:block;font-size:21px}.stat small{color:var(--muted)}
+h2.title{font-size:15px;margin:0 0 12px}
+.folders{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin-bottom:28px}
+.folder{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
+.folder:hover{border-color:#a9d0ee;box-shadow:0 8px 22px #14213a0d}
+.folder .open{display:flex;align-items:center;gap:12px;flex:1;min-width:0;border:0;background:none;padding:0;text-align:left}
+.folder .open span:last-child{min-width:0}
+.folder b,.folder small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.folder small{color:var(--muted);font-size:12px}
+.mini{width:32px;height:32px;display:inline-grid;place-items:center;border:0;background:none;border-radius:9px;color:var(--muted);padding:0}
+.mini svg{width:17px;height:17px}
+.mini:hover{background:var(--tint);color:var(--blue-d)}
+.mini.danger:hover{background:#fdeeee;color:var(--red)}
+.mini.on{color:#d89614}.mini.on svg{fill:currentColor}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.panelhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:15px 18px;border-bottom:1px solid var(--line)}
+.panelhead h2{margin:0}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 13px;font-size:12.5px;font-weight:650;color:var(--muted)}
+.chips button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);background:#fafcff;padding:11px 18px}
+td{padding:12px 18px;border-top:1px solid #eef2f8;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+th:nth-child(1){width:42%}th:nth-child(5){width:150px}
+td:nth-child(5){padding-left:10px;padding-right:10px}
+.fname{display:flex;align-items:center;gap:11px;font-weight:650;min-width:0}
+.fname span:last-child{overflow:hidden;text-overflow:ellipsis}
+.ext{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:10px;font-weight:800;background:#eef2f8;color:#56657e;flex:none}
+.ext.image{background:#e6f6ef;color:#14774f}.ext.video,.ext.audio{background:#f1ebfd;color:#6a40b8}.ext.doc{background:var(--tint);color:var(--blue-d)}
+.empty{text-align:center;padding:42px 18px;color:var(--muted)}
+.empty b{display:block;color:var(--ink);margin:10px 0 5px}
+.note{margin-top:16px;font-size:12.5px;color:var(--muted);line-height:1.5}
+.drop{position:fixed;inset:14px;border:2px dashed var(--blue);border-radius:20px;background:#e9f4fdee;display:grid;place-items:center;font-size:19px;font-weight:700;color:var(--blue-d);z-index:8;pointer-events:none}
+.modalback{position:fixed;inset:0;background:#0d1b3380;display:grid;place-items:center;padding:20px;z-index:10}
+.modal{background:#fff;width:min(430px,100%);border-radius:18px;padding:23px;box-shadow:0 24px 70px #0d1b3350}
+.modal h3{margin:0 0 7px}.modal p{color:var(--muted);line-height:1.5;margin:0 0 17px}
+.modalactions{display:flex;justify-content:flex-end;gap:8px}
+.toast{position:fixed;bottom:20px;right:20px;left:auto;max-width:calc(100% - 40px);background:var(--navy);color:#fff;padding:12px 17px;border-radius:11px;z-index:20}
+@media(max-width:1050px){th:nth-child(2),td:nth-child(2){display:none}}
+@media(max-width:850px){
+ .auth{grid-template-columns:1fr}.hero{padding:26px 22px;gap:14px}.hero h1{font-size:27px}.points,.hero small,.plane{display:none}
+ .app{display:block}.side{position:static;height:auto;padding:12px;gap:10px;border-right:0;border-bottom:1px solid var(--line)}
+ .nav{display:flex;overflow-x:auto}.usage{display:none}main{padding:16px 13px 32px}
+}
+@media(max-width:620px){
+ .card{padding:23px 19px}.topbar{flex-wrap:wrap}.searchbox{order:2;flex-basis:100%;max-width:none}.who{display:none}
+ .stats{grid-template-columns:1fr;gap:8px}
+ thead{display:none}table,tbody,tr,td{display:block}
+ tr{display:flex;flex-wrap:wrap;align-items:center;border-top:1px solid #eef2f8;padding:8px}
+ td{border:0;padding:4px 6px!important}td:nth-child(1){width:100%}td:nth-child(2),td:nth-child(4){display:none}
+ td:nth-child(3){color:var(--muted);margin-left:49px}td:nth-child(5){margin-left:auto}
+}
+.backbtn{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;box-shadow:0 3px 12px #14213a22;display:grid;place-items:center;padding:0;margin-right:12px}
+.backbtn svg{width:24px;height:24px}
+.pagehead>.backbtn+div{margin-right:auto;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 8px;max-width:720px;padding:8px}
+.tile{min-width:0;text-align:center}
+.sq{display:grid;place-items:center;width:100%;aspect-ratio:1;border:1px solid var(--line);border-radius:12px;background:var(--tint);color:var(--blue-d);padding:0;overflow:hidden;font-weight:800;font-size:18px}
+.sq img{width:100%;height:100%;object-fit:cover;grid-area:1/1}
+.tname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:12px;line-height:1.3;margin-top:5px}
+.tile small{display:block;color:var(--muted);font-size:11px}
+.acts{display:flex;justify-content:center;flex-wrap:wrap}
+.side #logoutBtn{margin-left:auto;font-size:13px;padding:8px 12px;letter-spacing:0}
+@media(min-width:851px){.side .brand{flex-wrap:wrap}.side #logoutBtn{width:100%}}
+.actions{flex-wrap:wrap}
+.btn.danger,#confirmModal.danger{color:#fff;background:var(--red)}
+.folders{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 8px;max-width:720px}
+.dir{min-width:0;text-align:center}
+.dir .open{display:block;width:100%;border:0;background:none;padding:0;text-align:center}
+.dir .shape{width:100%;height:auto;aspect-ratio:5/4;fill:#5aa9e6;stroke:none}
+.dir .tname{font-weight:650}
+.dir small{display:block;color:var(--muted);font-size:11px}
+.folderhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;max-width:720px}
+.folderhead h2.title{margin:0}
+.folderhead select.input{width:auto;max-width:60%;margin:0}
+.folderhead h2.title{margin-right:auto}
+.folderhead .btn{white-space:nowrap}
+.folders.grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))!important;gap:8px}
+.folders.list{grid-template-columns:1fr!important;gap:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.fc{display:flex;align-items:center;min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px}
+.list .fc{border-width:0 0 1px;border-radius:0}
+.fc .open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;min-height:64px;padding:8px 0 8px 10px;border:0;background:none;text-align:left}
+.fico{width:28px;height:23px;flex:none;fill:#5f6368;stroke:none}
+.fc .meta{min-width:0}
+.fc .tname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:13px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.fc small{display:block;color:var(--muted);font-size:11px}
+.fc .more{border:0;background:none;align-self:stretch;width:34px;flex:none;font-size:20px;color:var(--muted)}
+.modalback.sheet{display:flex;align-items:flex-end;justify-content:center;padding:0}
+.sheetbox{width:100%;max-width:480px;background:#fff;border-radius:18px 18px 0 0;padding:16px 8px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheetbox b{display:block;padding:0 12px 10px;overflow-wrap:anywhere}
+.sheetbox button{display:flex;gap:14px;align-items:center;width:100%;padding:14px 12px;border:0;background:none;text-align:left}
+.sheetbox svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+.sheetbox .red{color:var(--red)}
+.side #logoutBtn{display:flex;align-items:center;justify-content:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px}
+#logoutBtn .avatar{width:34px;height:34px;flex:none;overflow:hidden}
+#logoutBtn .avatar img{width:100%;height:100%;object-fit:cover}
+.grid.files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+@media(min-width:700px){.grid.files.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}}
+.files .tile{min-width:0;text-align:left;background:#eef2f7;border-radius:12px;padding:0 8px 8px}
+.files .thead{display:flex;align-items:center;gap:8px;min-height:52px}
+.badge{display:flex;flex:none;color:#5f6368}.badge.image,.badge.video,.badge.audio{color:var(--red)}.badge.doc{color:#1a73e8}
+.badge svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.files .fname{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left}
+.files .fname .tname,.files .fname small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.files .fname .tname{font-size:13px;font-weight:600}.files .fname small{font-size:11px;color:var(--muted)}
+.files .more{border:0;background:none;flex:none;width:24px;align-self:stretch;font-size:20px;color:var(--muted)}
+.files .sq{display:grid;place-items:center;width:100%;aspect-ratio:1;border:0;border-radius:8px;background:#fff;overflow:hidden;padding:0}
+.files .sq img{width:100%;height:100%;object-fit:cover}
+.grid.files.list{grid-template-columns:1fr;gap:0;padding:0}
+.files.list .tile{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:0 12px}
+.files.list .sq{display:none}
+#folderSection .searchbox{max-width:720px;flex-basis:auto;margin:0 0 14px}
+#syncBtn{background:#1e8e3e;border-color:#1e8e3e;color:#fff}
+@media(max-width:620px){.topbar{display:none}}
+@media(max-width:850px){
+.nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.nav button{flex-direction:column;justify-content:center;gap:4px;padding:8px 2px;font-size:12px}
+}
+#folderBack{background:#2481cc;border-color:#2481cc;color:#fff}
+#folderBack svg{stroke:#fff}
+#newFolder,#newMain{background:#6d4fd1;border-color:#6d4fd1;color:#fff}
+#viewBtn,#fileViewBtn,.folderhead select.input{background-color:#e3f1fc;border-color:#a9d0ee;color:#1b6aa8;font-weight:650}
+.pagehead{display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center!important;gap:12px}
+#folderBack{flex:none;margin:0}
+.pagehead>div:not(.actions){flex:1 1 0;min-width:0}
+.pagehead h1{overflow-wrap:anywhere}
+.pagehead .actions{flex:0 0 100%;display:flex;flex-wrap:nowrap;gap:8px}
+.actions .btn{flex:1;min-width:0;justify-content:center;gap:6px;padding-left:6px;padding-right:6px;font-size:13px;white-space:nowrap}
+@media(max-width:850px){.pagehead h1{font-size:22px}}
+.pagehead .actions .btn{flex-direction:column;gap:4px;white-space:normal;line-height:1.2;text-align:center;min-height:58px}
+.pagehead .actions .btn[hidden]{display:none!important}
+#moreBtn{display:block;margin:12px auto 24px}
+#moreBtn[hidden]{display:none}
+button{touch-action:manipulation}
+button:active{opacity:.6}
+/* one tidy layout for every screen */
+.pagehead{margin-bottom:12px!important;row-gap:10px}
+.pagehead h1{font-size:21px!important;margin-top:2px}
+#folderBack{width:42px;height:42px;min-width:42px;padding:0}
+.pagehead .actions .btn{min-height:54px;border-radius:12px;padding-top:7px;padding-bottom:7px;font-size:12px}
+div:has(>#status:empty){margin:0!important}
+#status{font-size:13px;font-weight:600}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-bottom:14px!important}
+.stat{flex-direction:column;gap:0;padding:10px 4px!important;text-align:center;border-radius:12px}
+.stat .ico{display:none}
+.stat b{font-size:16px!important}
+.stat small{font-size:11px}
+.folderhead{margin-bottom:10px}
+.folderhead h2.title{font-size:15px}
+.folderhead select.input,#viewBtn,#fileViewBtn{min-height:38px;padding-top:6px;padding-bottom:6px;font-size:13px;border-radius:10px}
+#folderSection .searchbox{margin-bottom:10px}
+.folders,.folders.grid,.folders.list{max-width:none!important;padding:0!important;margin-bottom:16px}
+.folders.grid .fc .open{min-height:72px}
+.folders>p{grid-column:1/-1;text-align:center;color:var(--muted);padding:24px 0}
+.panel{border-radius:14px}
+.panelhead{padding:10px}
+.panelhead h2{font-size:15px;margin-right:auto}
+.chips{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none}
+.empty{padding:28px 14px}
+.modal{padding:18px}
+.modalactions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.modalactions .btn{justify-content:center}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible}
+.chips button{padding-left:2px;padding-right:2px}
+.logo svg{width:32px!important;height:32px!important}
+.brand{white-space:nowrap}
+@media(max-width:420px){.brand{font-size:18px}}
+.nav::after{font-size:12px;font-weight:600;color:var(--muted);text-align:center;padding-top:4px;white-space:nowrap}
+.nav:has(button[data-view="home"].active)::after{content:"Your folders and files";grid-column:1 / span 2;text-align:center}
+.nav:has(button[data-view="recent"].active)::after{content:"Lately opened or changed";grid-column:1 / span 3;text-align:center}
+.nav:has(button[data-view="starred"].active)::after{content:"Your saved favorite files";grid-column:2 / span 3;text-align:center}
+.nav:has(button[data-view="trash"].active)::after{content:"Kept until deleted forever";grid-column:3 / span 2;text-align:center}
+.fc img.cover{width:40px;height:40px;border-radius:10px;object-fit:cover}
+.brandname{display:block;line-height:1.2;min-width:0}
+.brandname small{display:block;margin-top:2px;font-size:11px;font-weight:500;letter-spacing:0;color:var(--muted)}
+.nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+.nav button{font-size:11px}
+.nav:has(button[data-view="trash"].active)::after{grid-column:3 / span 3}
+.nav:has(button[data-view="settings"].active)::after{content:"Manage your app preferences";grid-column:3 / span 3;text-align:right}
+main.in-settings>:not(.topbar):not(.pagehead):not(#settingsView),main.in-settings .pagehead .actions{display:none!important}
+.set{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0 14px;margin-bottom:10px}
+.set[open]{padding-bottom:14px}
+.set summary{padding:14px 0;cursor:pointer}
+.set small{display:block;color:var(--muted)}
+.set label{display:flex;gap:12px;align-items:center;padding:10px 0}
+.set input{width:20px;height:20px;flex:none}
+.set p{margin:0 0 8px;color:var(--muted);overflow-wrap:anywhere}
+.set .btn{display:flex;width:100%;justify-content:center;margin-top:8px;text-decoration:none}
+.acct{display:flex;flex-direction:column;align-items:stretch}
+.acct .avatar{width:120px;height:120px;border-radius:50%;overflow:hidden;align-self:center;font-size:40px;flex:none}
+.acct .avatar img{width:100%;height:100%;object-fit:cover}
+.set .acct label{display:block;font-weight:700;padding:14px 0 6px}
+.set .acct input{width:100%;height:auto;min-height:46px;margin:0}
+.set .acct .btn{width:auto;align-self:flex-start;margin-top:16px}
+.bins{display:block;padding:8px}
+.bins:empty{display:none}
+.bins details{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;padding:0 10px}
+.bins summary,.binrow{display:flex;align-items:center;gap:10px;min-height:52px}
+.bins summary{cursor:pointer;font-size:13px}
+.binrow{border-top:1px solid var(--line)}
+.binrow span{flex:1;min-width:0;overflow-wrap:anywhere;font-size:13px}
+.binrow small{display:block;color:var(--muted)}
+.bins svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8}
+.binrow .more{border:0;background:none;font-size:20px;width:30px;align-self:stretch}
+#fileViewBtn[hidden],.chips button[hidden]{display:none}
+.nav button span{line-height:1.2}
+.binfolder{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 12px;margin-bottom:8px}
+.binfolder svg{width:22px;height:22px;flex:none}
+#folderSection .searchbox[hidden],.panelhead[hidden]{display:none}
+#table.folders{padding:8px!important;margin:0}
+#table[hidden],#chips[hidden]{display:none!important}
+#cancelModal,#cancelModal:hover{background:#6d4fd1;border-color:#6d4fd1;color:#fff}
+[data-restore],[data-restore]:hover{background:var(--red)!important;border-color:var(--red)!important;color:#fff!important}
+.nav button{justify-content:flex-start!important;align-items:center;min-height:72px;padding:10px 2px}
+.nav button svg{flex:none}
+.nav button span{display:block;text-align:center}
+#starFolders.folders{padding:8px!important;margin:0}
+#starFolders[hidden]{display:none!important}
+#headCover{flex:none;width:52px;height:52px;border-radius:14px;object-fit:cover}
+#headCover[hidden]{display:none}
+#chatLink{display:inline-block;margin-top:2px;font-size:12px;font-weight:600;color:var(--blue);text-decoration:none;overflow-wrap:anywhere}
+#chatLink[hidden]{display:none}
+#newMain{min-height:38px;padding:6px 11px;font-size:13px;border-radius:10px;gap:6px}
+#newMain svg{width:17px;height:17px;flex:none}
+#newMain[hidden]{display:none}
+</style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+ <symbol id="i-logo" viewBox="0 0 32 32"><path d="M9 25.5a6.5 6.5 0 0 1-1-12.9A9 9 0 0 1 25 11a7.3 7.3 0 0 1-1 14.5z" style="fill:#fff;stroke:none"/><path d="M22.5 11.5 8.8 17l4.4 1.7 1.4 4.6 2.5-3 3.6 2.6z" style="fill:#1e88d8;stroke:none"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 4 3 11l6 2.5L11.5 20 14 15.5 18 18z M9 13.5 21 4"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+ <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1.1 5.8L12 16.8l-5.3 2.8 1.1-5.8-4.3-4.1 5.9-.8z"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 4h4M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2.5h10v10H3z"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6zM14 3v4h4"/></symbol>
+ <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+ <symbol id="i-sync" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5l2-2.5M20 20v-5h-5"/></symbol>
+ <symbol id="i-recentoff" viewBox="0 0 24 24"><path d="M12 7v5l3 2M21 12a9 9 0 1 1-9-9 9 9 0 0 1 9 9zM5 5l14 14"/></symbol>
+ <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 16V5M7.5 9.5 12 5l4.5 4.5M5 19h14"/></symbol>
+ <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v11M7.5 11.5 12 16l4.5-4.5M5 19h14"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="m5 19 1-4L16.5 4.5l3 3L9 18zM14 7l3 3"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 6 4 11l5 5M4 11h10a6 6 0 0 1 6 6v1"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></symbol>
+ <symbol id="i-out" viewBox="0 0 24 24"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></symbol>
+</svg>
+
+<!-- ================= SIGN IN ================= -->
+<div class="auth" id="auth">
+  <section class="hero">
+    <svg class="plane"><use href="#i-send"/></svg>
+    <div class="brand"><div class="logo"><svg><use href="#i-logo"/></svg></div><span class="brandname">Tele-Cloud<small>Your Tele-Cloud Infinity Storage</small></span></div>
+    <div>
+      <h1>Your files, unlocked with your Telegram account.</h1>
+      <p>Sign in to open your personal storage space.</p>
+      <ul class="points">
+        <li><span><svg><use href="#i-lock"/></svg></span>Login code sent by Telegram, with two-step password support</li>
+        <li><span><svg><use href="#i-folder"/></svg></span>Folders, favourites, search and trash</li>
+        <li><span><svg><use href="#i-db"/></svg></span>A separate file space for each account in this browser</li>
+      </ul>
+    </div>
+    <small>Uploaded files are kept in your Telegram group.</small>
+  </section>
+
+  <section class="formside">
+    <div class="card">
+      <div class="steps" id="steps"><i class="on"></i><i></i><i></i></div>
+      <h2 id="authTitle">Sign in with Telegram</h2>
+      <p class="sub" id="authSub">Enter your API details and phone number.</p>
+      <div class="error" id="authError" role="alert" hidden></div>
+
+      <form id="startForm">
+        <label for="apiId">API ID</label>
+        <input class="input" id="apiId" inputmode="numeric" autocomplete="off" placeholder="e.g. 1234567" required>
+        <label for="apiHash">API hash</label>
+        <input class="input" id="apiHash" type="password" autocomplete="off" placeholder="32-character hash" required>
+        <label for="phone">Phone number</label>
+        <input class="input" id="phone" type="tel" autocomplete="tel" placeholder="+63 9XX XXX XXXX" required>
+        <label class="check"><input type="checkbox" id="remember"> Keep me signed in on this device (only on a device that is yours)</label>
+        <button class="btn tg full" id="startBtn"><svg><use href="#i-send"/></svg><span>Log in with Telegram</span></button>
+<button type="button" class="btn ghost" data-restore style="width:100%;justify-content:center;margin-top:10px">Restore from Back-up File</button>
+<input type="file" id="backupFile" hidden>
+      </form>
+
+      <form id="stepForm" hidden>
+        <label for="stepInput" id="stepLabel">Login code</label>
+        <input class="input" id="stepInput" required>
+        <button class="btn tg full" id="stepBtn">Continue</button>
+        <button type="button" class="back" id="backBtn">Start over</button>
+      </form>
+
+      <button type="button" class="btn ghost full" id="installBtn" style="margin-top:12px" hidden>Install app</button>
+
+      <details class="help">
+        <summary>Where do I get an API ID and hash?</summary>
+        Go to <a href="https://my.telegram.org" target="_blank" rel="noopener">my.telegram.org</a>, sign in, open <b>API development tools</b> and create an application. Copy <b>api_id</b> and <b>api_hash</b>. Keep the hash private.
+      </details>
+    </div>
+  </section>
+</div>
+
+<!-- ================= APP ================= -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand"><div class="logo"><svg><use href="#i-logo"/></svg></div><span class="brandname">Tele-Cloud<small>Your Tele-Cloud Infinity Storage</small></span>
+      <button class="btn ghost" id="logoutBtn"><span class="avatar" id="avatar" aria-hidden="true"></span>Log out</button>
+    </div>
+    <nav class="nav">
+      <button class="active" data-view="home"><svg><use href="#i-home"/></svg><span>My<br>Storage</span></button>
+      <button data-view="recent"><svg><use href="#i-clock"/></svg>Recent</button>
+      <button data-view="starred"><svg><use href="#i-star"/></svg>Starred</button>
+      <button data-view="trash"><svg><use href="#i-trash"/></svg><span>Recycle<br>Bin</span></button>
+      <button data-view="settings"><svg><use href="#i-gear"/></svg>Settings</button>
+    </nav>
+    <div class="usage"><small>Storage used</small><b id="sideUsed">0 B</b><small>Files are kept in your Telegram group.</small></div>
+  </aside>
+
+  <main>
+    <div class="topbar">
+      <div class="user">
+        <div class="who"><b id="userName"></b><small id="userHandle"></small></div>
+      </div>
+    </div>
+
+    <div class="pagehead">
+      <button class="backbtn" id="folderBack" data-act="up" aria-label="Back" hidden><svg viewBox="0 0 24 24"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+      <img id="headCover" alt="" hidden>
+      <div><div class="crumbs" id="crumbs"></div><h1 id="pageTitle">My Storage</h1><a id="chatLink" target="_blank" rel="noopener" hidden></a></div>
+      <div class="actions" id="actions">
+        <button class="btn ghost" id="newFolder"><svg><use href="#i-folder"/></svg>New Sub-Folder</button>
+        <button class="btn ghost" id="renameBtn"><svg><use href="#i-edit"/></svg>Rename</button>
+        <button class="btn ghost danger" id="deleteBtn"><svg><use href="#i-trash"/></svg>Delete</button>
+        <button class="btn primary" id="uploadBtn"><svg><use href="#i-up"/></svg>Upload</button>
+        <button class="btn ghost" id="syncBtn"><svg><use href="#i-sync"/></svg>Sync</button>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px">
+      <select class="input" id="group" aria-label="Telegram group" hidden style="flex:1;min-width:200px;margin:0"></select>
+      <b id="status" role="status" style="width:100%"></b>
+    </div>
+
+    <div class="stats" id="stats">
+      <div class="stat"><span class="ico"><svg><use href="#i-file"/></svg></span><div><b id="fileCount">0</b><small>Files</small></div></div>
+      <div class="stat"><span class="ico"><svg><use href="#i-folder"/></svg></span><div><b id="folderCount">0</b><small>Sub-folders</small></div></div>
+      <div class="stat"><span class="ico"><svg><use href="#i-db"/></svg></span><div><b id="storageUsed">0 B</b><small>Used</small></div></div>
+    </div>
+
+    <section id="folderSection"><div class="folderhead"><h2 class="title">Folders</h2><select class="input" id="sortSelect" aria-label="Sort folders">
+        <option value="new">Newest</option><option value="old">Oldest</option><option value="num">Numerical</option><option value="alpha">Alphabetical</option>
+      </select><button class="btn primary" id="newMain"><svg><use href="#i-folder"/></svg>New Main Folder</button><button class="btn ghost" id="viewBtn"></button></div>
+      <div class="searchbox"><svg><use href="#i-search"/></svg><input id="search" type="search" placeholder="Search files and folders" aria-label="Search files and folders"></div>
+<div class="folders" id="folders"></div></section>
+
+    <section class="panel">
+      <div class="panelhead">
+        <h2 class="title" id="filesHeading">Files</h2><button class="btn ghost" id="fileViewBtn"></button>
+        <div class="chips" id="chips">
+          <button class="active" data-type="all">All</button><button data-type="folder">Folders</button><button data-type="doc">Documents</button><button data-type="image">Images</button><button data-type="video">Videos</button><button data-type="audio">Audios</button><button data-type="archive">Files</button><button data-type="other">Others</button>
+        </div>
+      </div>
+      <div id="starFolders"></div>
+      <div class="grid" id="table"></div>
+      <div class="empty" id="emptyFiles" hidden><svg><use href="#i-file"/></svg><b id="emptyTitle"></b><span id="emptyText"></span></div>
+    </section>
+  <button class="btn ghost" id="moreBtn" hidden>Show more</button>
+<section id="settingsView" hidden>
+  <details class="set" id="accountBox"><summary><b>Telegram Account</b><small>Manage your Telegram account</small></summary>
+    <div class="acct">
+      <div class="avatar" id="acctPhoto"></div>
+      <label for="acctFile">Cover Photo</label><input class="input" type="file" id="acctFile" accept="image/jpeg,image/png">
+      <label for="acctName">Username *</label><input class="input" id="acctName" maxlength="64">
+      <label for="acctPhone">Mobile Number</label><input class="input" id="acctPhone" readonly>
+      <label for="acctBirthday">Birthday <span id="acctAge"></span></label><input class="input" type="date" id="acctBirthday">
+      <button class="btn primary" id="acctSave">Save changes</button>
+    </div></details>
+  <details class="set"><summary><b>Download Settings</b><small>Manage previews and downloads</small></summary>
+    <label><input type="checkbox" data-pref="autoPhotos">Automatically view photos</label>
+    <label><input type="checkbox" data-pref="autoVideos">Automatically view videos</label>
+    <label><input type="checkbox" data-pref="askLarge">Ask before downloading files over 100 MB</label></details>
+  <details class="set"><summary><b>Upload Settings</b><small>Order of multiple file uploads</small></summary>
+    <p>You can select many files at once: photos, images, music, audio, videos (MP4 and others), PDF, documents, slides, CBZ, ZIP, CBR, applications and any other file. They upload in this order:</p>
+    <label><input type="radio" name="order" value="num">Numerical, then Alphabetical order</label>
+    <label><input type="radio" name="order" value="abc">Alphabetical, then Numerical order</label>
+    <label><input type="radio" name="order" value="small">Smallest, then Biggest order</label>
+    <label><input type="radio" name="order" value="big">Biggest, then Smallest order</label></details>
+  <details class="set"><summary><b>General Settings</b><small>Folder display and saved previews</small></summary>
+    <label><input type="checkbox" data-pref="covers">Show Cover Photos</label>
+    <label><input type="checkbox" data-pref="links">Show Folder Links</label>
+    <label><input type="checkbox" data-pref="notify">Show Notifications</label>
+    <p id="notifyState" role="status"></p>
+    <button class="btn ghost" id="clearPreviews">Clear saved previews</button></details>
+  <details class="set" id="updateBox"><summary><b>Version Update</b><small id="updSummary">Check for a newer version</small></summary>
+    <p>Current version: <b id="verNow">—</b><br>Latest version: <b id="verNew">—</b></p>
+    <p id="updStatus" role="status"></p>
+    <progress id="updBar" max="100" value="0" style="width:100%" hidden></progress>
+    <button class="btn primary" id="updCheck">Check for Update</button>
+    <button class="btn primary" id="updGet" hidden>Download &amp; Install Update</button></details>
+  <details class="set"><summary><b>Back-up and Restore</b><small>Move your account to another phone</small></summary>
+    <p>The back-up holds your lists, Recycle Bin, Recent, Starred, settings and Telegram login. Your files stay in Telegram. Anyone with the file and its password can open your Telegram account.</p>
+    <button class="btn primary" id="makeBackup">Create Back-up File</button>
+    <button class="btn ghost" data-restore>Restore from Back-up File</button></details>
+</section>
+</main>
+</div>
+
+<div class="modalback sheet" id="sheet" hidden><div class="sheetbox"><b id="sheetTitle"></b>
+  <button id="sheetOpen"><svg><use href="#i-folder"/></svg>Open</button>
+  <button id="sheetRename"><svg><use href="#i-edit"/></svg>Rename</button>
+  <button id="sheetStar"><svg><use href="#i-star"/></svg><span>Star</span></button>
+  <button id="sheetUnrecent"><svg><use href="#i-recentoff"/></svg>Remove from Recent</button>
+  <button id="sheetDelete" class="red"><svg><use href="#i-trash"/></svg>Move to Recycle Bin</button>
+</div></div>
+<div class="modalback sheet" id="fsheet" hidden><div class="sheetbox" id="fsheetBox"></div></div>
+
+<div class="drop" id="drop" hidden>Drop files to upload</div>
+<div class="modalback" id="modalBack" hidden>
+  <form class="modal" id="modalForm">
+    <h3 id="modalTitle"></h3><p id="modalText"></p>
+    <input class="input" id="modalInput" aria-label="Folder name" maxlength="80">
+    <div class="modalactions"><button type="button" class="btn ghost" id="cancelModal">Cancel</button><button class="btn primary" id="confirmModal"></button></div>
+  </form>
+</div>
+<input type="file" id="filePicker" multiple hidden>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const LIB_URL = 'https://esm.sh/@mtcute/web@0.31.0';
+const CREDS_KEY = 'telecloud_creds', OWNER_KEY = 'telecloud_owner', SESSION = 'telecloud_session', TG_DB = 'telecloud-mtcute';
+
+/* ================= Telegram sign-in ================= */
+let lib, client, stepResolve, stepReject, attempt = 0;
+
+async function loadLib(){
+  if (!lib) {
+    try { lib = await import(LIB_URL); }
+    catch (e) { throw new Error('Could not load the Telegram library. Check your internet connection and reload.'); }
+  }
+  return lib;
+}
+
+async function makeClient(apiId, apiHash, remember){
+  const m = await loadLib();
+  const storage = remember || !m.MemoryStorage ? TG_DB : new m.MemoryStorage();
+  return new m.TelegramClient({ apiId, apiHash, storage });
+}
+
+function showError(msg){ $('authError').textContent = msg; $('authError').hidden = !msg; }
+
+function friendly(e){
+  const t = String(e && (e.text || e.errorMessage || e.message) || e);
+  if (!client && /of null|is null/.test(t)) return 'You are offline. Connect to the internet to do that.';
+  if (/API_ID_INVALID/i.test(t)) return 'The API ID and hash do not match. Check them on my.telegram.org.';
+  if (/PHONE_NUMBER_INVALID/i.test(t)) return 'That phone number is not valid. Include the country code, such as +63.';
+  if (/PHONE_CODE/i.test(t)) return 'That login code is wrong or has expired. Start again.';
+  if (/PASSWORD/i.test(t)) return 'That two-step verification password is not correct.';
+  if (/FLOOD/i.test(t) && e?.seconds) return `Telegram asks you to wait ${e.seconds}s before trying again.`;
+  if (/FLOOD/i.test(t)) return 'Too many attempts. Telegram asks you to wait before trying again.';
+  return t;
+}
+
+function setStep(n){
+  [...$('steps').children].forEach((el,i) => el.classList.toggle('on', i < n));
+  $('startForm').hidden = n !== 1;
+  $('stepForm').hidden = n === 1;
+  const text = [
+    ['Sign in with Telegram', 'Enter your API details and phone number.'],
+    ['Enter your code', 'Telegram sent a login code. Check your Telegram app first.'],
+    ['Two-step verification', 'Enter the password you set in Telegram.']
+  ][n-1];
+  $('authTitle').textContent = text[0];
+  $('authSub').textContent = text[1];
+}
+
+/* Shows the code or password step and waits for the answer. */
+function ask(kind){
+  const isCode = kind === 'code';
+  if (stepResolve === null && $('stepForm').dataset.kind === kind)
+    showError(isCode ? 'That code did not work. Try again.' : 'That password did not work. Try again.');
+  setStep(isCode ? 2 : 3);
+  $('stepForm').dataset.kind = kind;
+  $('stepLabel').textContent = isCode ? 'Login code' : 'Password';
+  const input = $('stepInput');
+  input.type = isCode ? 'text' : 'password';
+  input.inputMode = isCode ? 'numeric' : 'text';
+  input.autocomplete = isCode ? 'one-time-code' : 'current-password';
+  input.value = '';
+  $('stepBtn').disabled = false;
+  input.focus();
+  return new Promise((res, rej) => { stepResolve = res; stepReject = rej; });
+}
+
+function resetLogin(){
+  stepResolve = stepReject = undefined;
+  delete $('stepForm').dataset.kind;
+  $('startBtn').disabled = false;
+  $('startBtn').querySelector('span').textContent = 'Log in with Telegram';
+  setStep(1);
+}
+
+$('startForm').onsubmit = async e => {
+  e.preventDefault();
+  showError('');
+  const apiId = Number($('apiId').value.trim()), apiHash = $('apiHash').value.trim();
+  const phone = $('phone').value.replace(/[^\d+]/g, ''), remember = $('remember').checked;
+  if (!Number.isInteger(apiId) || apiId <= 0) return showError('API ID must be a number.');
+  if (!/^[a-f0-9]{32}$/i.test(apiHash)) return showError('API hash must be 32 characters (0-9 and a-f).');
+  if (!/^\+\d{7,15}$/.test(phone)) return showError('Enter your phone number with the country code, such as +63.');
+
+  const mine = ++attempt;
+  $('startBtn').disabled = true;
+  $('startBtn').querySelector('span').textContent = 'Connecting…';
+  try {
+    clearSession();
+    const c = await makeClient(apiId, apiHash, remember);
+    if (mine !== attempt) return;
+    client = c;
+    await c.start({ phone: () => phone, code: () => ask('code'), password: () => ask('password') });
+    const me = await c.getMe();
+    if (mine !== attempt) return;
+    if (remember) localStorage.setItem(CREDS_KEY, JSON.stringify({ apiId, apiHash }));
+    await enterApp(me);
+  } catch (err) {
+    if (mine !== attempt) return;
+    console.error(err);
+    await dropClient();
+    resetLogin();
+    showError(friendly(err));
+  }
+};
+
+$('stepForm').onsubmit = e => {
+  e.preventDefault();
+  if (!stepResolve) return;
+  const value = $('stepInput').value.trim();
+  const resolve = stepResolve;
+  stepResolve = null;
+  $('stepBtn').disabled = true;
+  showError('');
+  resolve($('stepForm').dataset.kind === 'code' ? value.replace(/\D/g, '') : $('stepInput').value);
+};
+
+$('backBtn').onclick = async () => {
+  attempt++;
+  if (stepReject) stepReject(new Error('cancelled'));
+  await dropClient();
+  showError('');
+  resetLogin();
+};
+
+async function dropClient(){
+  const c = client; client = null;
+  try { await (c?.destroy || c?.disconnect || c?.close)?.call(c); } catch (e) {}
+}
+
+function clearSession(){
+  try {
+    localStorage.removeItem(CREDS_KEY);
+    localStorage.removeItem('telecloud_me');
+    indexedDB.deleteDatabase(TG_DB);
+    Object.keys(localStorage).filter(k => k.startsWith(SESSION)).forEach(k => localStorage.removeItem(k));
+  } catch (e) {}
+}
+
+const ME_KEY = 'telecloud_me';
+let connecting = false;
+async function restoreSession(){
+  let creds, me;
+  try { creds = JSON.parse(localStorage.getItem(CREDS_KEY)); me = JSON.parse(localStorage.getItem(ME_KEY)); } catch (e) {}
+  if (!creds) return;
+  $('startBtn').disabled = true;
+  $('startBtn').querySelector('span').textContent = 'Restoring your session…';
+  try {
+    if (me) await enterApp(me, true);
+    else if (!navigator.onLine) throw new Error('offline');
+    await connectSaved(creds, !me);
+  } catch (e) {
+    console.warn(e);
+    if (!$('app').hidden) return status('Offline. Showing what is saved on this phone.');
+    await dropClient();
+    resetLogin();
+    showError(navigator.onLine ? 'Your saved session could not be restored. Please log in again.' : 'You are offline. Connect to the internet once, then reopen the app.');
+  }
+}
+async function connectSaved(creds, first){
+  if (connecting || client) return;
+  if (!navigator.onLine) return status('Offline. Showing what is saved on this phone.');
+  connecting = true;
+  const mine = ++attempt;
+  let c;
+  try {
+    c = await makeClient(creds.apiId, creds.apiHash, true);
+    await c.connect();
+    const me = await c.getMe();
+    if (mine !== attempt) return;
+    client = c;
+    if (first) await enterApp(me);
+    else { account = me; saveMe(me); showPhoto(me).catch(e => console.warn(e)); await loadGroups(); }
+  } catch (e) {
+    if (!first && /AUTH_KEY|SESSION_(REVOKED|EXPIRED)|USER_DEACTIVATED/.test(String(e?.text || e?.message))) { clearSession(); location.reload(); }
+    throw e;
+  } finally { connecting = false; }
+}
+function saveMe(me){
+  if (!localStorage.getItem(CREDS_KEY)) return;
+  const { id, firstName, lastName, username, phoneNumber } = me;
+  localStorage.setItem(ME_KEY, JSON.stringify({ id, firstName, lastName, username, phoneNumber }));
+}
+window.addEventListener('online', () => {
+  const creds = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null');
+  if (!creds || client || $('app').hidden) return;
+  if (!lib) return location.reload();
+  connectSaved(creds).catch(e => console.warn(e));
+});
+
+$('logoutBtn').onclick = async () => {
+  $('logoutBtn').disabled = true;
+  let ended = true;
+  try { await client.logOut(); } catch (e) { ended = false; }
+  if (!ended) alert('Telegram could not confirm the logout. In Telegram, open Settings > Devices and end this session.');
+  clearSession();
+  await dropClient();
+  location.reload();
+};
+
+/* ================= Local storage (IndexedDB) ================= */
+let db, folders = [], files = [], currentFolder = null, currentView = 'home', typeFilter = 'all', modalAction = null, toastTimer;
+
+function openDB(name){
+  return new Promise((resolve, reject) => {
+    const req = indexedDB.open(name, 1);
+    req.onupgradeneeded = () => {
+      req.result.createObjectStore('folders', { keyPath:'id' });
+      req.result.createObjectStore('files', { keyPath:'id' });
+    };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function tx(store, mode, run){
+  return new Promise((res, rej) => {
+    const t = db.transaction(store, mode), r = run(t.objectStore(store));
+    t.oncomplete = () => res(r.result);
+    t.onerror = t.onabort = () => rej(t.error);
+  });
+}
+const all = s => tx(s, 'readonly', o => o.getAll());
+const put = (s, item) => tx(s, 'readwrite', o => o.put(item));
+const del = (s, id) => tx(s, 'readwrite', o => o.delete(id));
+
+/* Replaces the initial with the account's Telegram profile photo, if it has one. */
+async function showPhoto(me){
+  const photo = me.photo?.small || me.photo?.big;
+  if (!photo) return;
+  const img = new Image();
+  img.alt = '';
+  const blob = new Blob([await client.downloadAsBuffer(photo)], { type:'image/jpeg' });
+  cache('readwrite', st => st.put(blob, db.name + '|me')).catch(e => console.warn(e));
+  img.src = URL.createObjectURL(blob);
+  await img.decode();
+  $('avatar').replaceChildren(img);
+}
+
+async function enterApp(me, offline){
+  account = me;
+  if (!me || me.id === undefined) throw new Error('Telegram did not return your account details.');
+  const id = String(me.id);
+  /* The first account to sign in keeps the files saved by the earlier version. */
+  let owner = localStorage.getItem(OWNER_KEY);
+  if (!owner) { localStorage.setItem(OWNER_KEY, id); owner = id; }
+  db = await openDB(owner === id ? 'telecloud_local_demo' : 'telecloud_user_' + id);
+  const name = [me.firstName, me.lastName].filter(Boolean).join(' ') || 'Telegram user';
+  $('userName').textContent = name;
+  $('userHandle').textContent = me.username ? '@' + me.username : 'Signed in';
+  $('avatar').textContent = [...name][0].toUpperCase();
+  if (!offline) { saveMe(me); showPhoto(me).catch(e => console.warn('No profile photo', e)); }
+  await refresh();
+  $('apiHash').value = $('stepInput').value = '';
+  $('auth').hidden = true;
+  $('app').hidden = false;
+  if (!offline) return loadGroups().catch(fail);
+  const saved = JSON.parse(localStorage.getItem('telecloud_groups_' + db.name) || '[]');
+  showGroups(saved);
+  status('Offline. Showing what is saved on this phone.');
+  const picture = async key => { const b = await cache('readonly', st => st.get(db.name + '|' + key)).catch(() => null); return b && URL.createObjectURL(b); };
+  const mine = await picture('me');
+  if (mine) { const img = new Image(); img.alt = ''; img.src = mine; $('avatar').replaceChildren(img); }
+  for (const g of saved) g.cover = await picture('cover' + g.id);
+  render();
+}
+
+/* ================= Interface ================= */
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,8);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const icon = name => `<svg><use href="#i-${name}"/></svg>`;
+const sizeFmt = n => n < 1024 ? n+' B' : n < 1024**2 ? (n/1024).toFixed(1)+' KB' : n < 1024**3 ? (n/1024**2).toFixed(1)+' MB' : (n/1024**3).toFixed(2)+' GB';
+const dateFmt = n => new Date(n).toLocaleDateString(undefined, { month:'short', day:'numeric', year:'numeric' });
+const extOf = name => name.includes('.') ? name.split('.').pop().toLowerCase() : '';
+function typeOf(name){
+  const e = extOf(name);
+  if (/^(pdf|docx?|txt|rtf|md|xlsx?|csv|pptx?|odt|ods|odp|epub)$/.test(e)) return 'doc';
+  if (/^(jpe?g|png|gif|webp|svg|heic|bmp)$/.test(e)) return 'image';
+  if (/^(mp4|mov|mkv|webm|avi|3gp|m4v)$/.test(e)) return 'video';
+  if (/^(mp3|wav|m4a|ogg|flac|aac|opus)$/.test(e)) return 'audio';
+  if (/^(zip|cbz|cbr|cb7|cbt|rar|7z|tar|gz)$/.test(e)) return 'archive';
+  return 'other';
+}
+let mapped, folderMap;
+const folderById = id => {
+  if (mapped !== folders) { mapped = folders; folderMap = new Map(folders.map(f => [f.id, f])); }
+  return folderMap.get(id);
+};
+/* True if the folder, or any folder above it, is in Trash. */
+function inTrash(id){
+  for (let f = folderById(id); f; f = folderById(f.parent)) if (f.trash) return true;
+  return false;
+}
+const folderName = id => folderById(id)?.name || 'My Storage';
+
+function toast(msg){
+  clearTimeout(toastTimer);
+  $('toast').textContent = msg; $('toast').hidden = false;
+  toastTimer = setTimeout(() => $('toast').hidden = true, 2800);
+}
+async function refresh(){ folders = await all('folders'); files = await all('files'); render(); }
+
+function mini(action, id, label, ic, cls=''){
+  return `<button class="mini ${cls}" data-act="${action}" data-id="${id}" title="${label}" aria-label="${label}">${icon(ic)}</button>`;
+}
+
+/* Newest and oldest follow when the topic was created (its number in the group). */
+const age = f => f.topic || f.created || 0;
+const byName = (a,b) => a.name.localeCompare(b.name, undefined, { numeric:true, sensitivity:'base' });
+const digitFirst = f => /^\d/.test(f.name) ? 0 : 1;
+const folderSorts = {
+  new: (a,b) => age(b) - age(a),
+  old: (a,b) => age(a) - age(b),
+  num: (a,b) => digitFirst(a) - digitFirst(b) || byName(a,b),
+  alpha: (a,b) => digitFirst(b) - digitFirst(a) || byName(a,b)
+};
+let folderSort = localStorage.getItem('telecloud_sort');
+if (!folderSorts[folderSort]) folderSort = 'new';
+
+let folderView = localStorage.getItem('telecloud_view') || 'grid';
+function subCount(chat){
+  const n = folders.filter(f => f.chat === chat && !f.trash).length;
+  const bytes = files.reduce((t, f) => t + (f.chat === chat ? f.size || 0 : 0), 0);
+  const made = groups.find(g => g.id === chat)?.made;
+  return [n ? `${n} sub-folder${n === 1 ? '' : 's'}` : 'Folder', bytes ? sizeFmt(bytes) : '', made ? dateFmt(made) : ''].filter(Boolean).join('<br>');
+}
+const coverOf = g => prefs().covers ? g?.cover : '';
+function card(act, id, name, sub, menu, img){
+  return `<div class="fc"><button class="open" ${act ? `data-act="${act}" data-id="${id}"` : ''}>
+    ${img?.startsWith('<') ? img : img ? `<img class="fico cover" src="${img}" alt="">` : `<svg class="fico" viewBox="0 0 100 80" aria-hidden="true"><path d="M4 14q0-8 8-8h24l10 10h42q8 0 8 8v44q0 8-8 8H12q-8 0-8-8z"/></svg>`}
+    <span class="meta"><span class="tname" title="${esc(name)}">${esc(name)}</span><small>${sub}</small></span></button>${menu}</div>`;
+}
+
+/* The Recycle Bin keeps everything until Delete Forever is tapped. Nothing expires. */
+async function stampTrash(){
+  let changed = false;
+  for (const [store, list] of [['folders', await all('folders')], ['files', await all('files')]])
+    for (const x of list.filter(x => x.trash && !x.trashedAt)) { await put(store, { ...x, trashedAt:Date.now() }); changed = true; }
+  if (changed) await refresh();
+}
+
+/* Remembers the scroll position and search of each screen, for the back button. */
+let lastPlace = '', lastQuery = '', scrollTarget = null, goingBack = false;
+const spots = new Map();
+let returnTo = null;   // set when a folder is opened from Recent or Starred, so the back arrow goes back there
+const PAGE = 60, limits = new Map();
+const limit = () => limits.get(lastPlace) || PAGE;
+function touch(id){
+  const d = folderById(id);
+  if (d) { d.used = Date.now(); return put('folders', d); }
+}
+function showTab(view){
+  const on = returnTo?.view || view;   // a folder opened from Recent or Starred keeps that button highlighted
+  document.querySelectorAll('.nav button').forEach(b => b.classList.toggle('active', b.dataset.view === on));
+}
+const errText = e => String(e?.text || e?.errorMessage || e?.message || e);
+const GONE = /CHANNEL_INVALID|CHANNEL_PRIVATE|CHAT_ID_INVALID|CHAT_FORBIDDEN/;
+const TOPIC_GONE = /TOPIC_ID_INVALID|TOPIC_DELETED/;
+const starredGroups = () => JSON.parse(localStorage.getItem('telecloud_gstar_' + db.name) || '[]');
+const gtKey = () => 'telecloud_gtrash_' + db.name;
+const groupTrash = () => JSON.parse(localStorage.getItem(gtKey()) || '{}');
+function setGroupTrash(chat, time){
+  const t = groupTrash();
+  if (time) t[chat] = time; else delete t[chat];
+  localStorage.setItem(gtKey(), JSON.stringify(t));
+}
+
+/* Removes this browser's records of a group that no longer exists. */
+async function forgetChat(chat){
+  for (const x of await all('files')) if (x.chat === chat) await del('files', x.id);
+  for (const x of await all('folders')) if (x.chat === chat) await del('folders', x.id);
+  setGroupTrash(chat);
+  localStorage.removeItem(`telecloud_sync_${db.name}_${chat}`);
+  groups = groups.filter(g => g.id !== chat);
+  $('group').querySelector(`option[value="${chat}"]`)?.remove();
+  if (groupId === chat) { groupId = 0; currentFolder = null; inMain = false; }
+  await refresh();
+}
+
+/* Reads the topic list, and drops sub-folders whose topic was deleted in Telegram. */
+async function syncTopics(chat){
+  const before = (await all('folders')).filter(f => f.chat === chat && f.topic);
+  const seen = new Set();
+  for await (const t of client.iterForumTopics(chat, { chunkSize:100 })) {
+    seen.add(t.id);
+    if (t.id === 1) continue;
+    const id = 'tg_' + chat + '_' + t.id;
+    await put('folders', { parent:null, trash:false, ...folderById(id), id, chat, topic:t.id, name:t.title, made:+new Date(t.date) || 0 });
+  }
+  const stale = new Set(before.filter(f => !seen.has(f.topic)).map(f => f.id));
+  if (stale.size) {
+    for (const x of await all('files')) if (stale.has(x.folder)) await del('files', x.id);
+    for (const id of stale) await del('folders', id);
+    if (stale.has(currentFolder)) currentFolder = null;
+  }
+  await refresh();
+}
+
+/* Checks saved groups that are missing from the chat list. */
+async function loadCovers(){
+  for (const g of groups) {
+    if (!g.photo || g.cover) continue;
+    try {
+      const blob = new Blob([await client.downloadAsBuffer(g.photo)], { type:'image/jpeg' });
+      cache('readwrite', st => st.put(blob, db.name + '|cover' + g.id)).catch(e => console.warn(e));
+      g.cover = URL.createObjectURL(blob);
+      render();
+    } catch (e) { console.warn('No cover photo for', g.title, e); }
+  }
+}
+
+async function checkGone(){
+  const saved = new Set([...folders, ...files].map(x => x.chat).filter(Boolean));
+  for (const chat of saved) {
+    if (groups.some(g => g.id === chat)) continue;
+    try { for await (const t of client.iterForumTopics(chat, { chunkSize:1 })) break; }
+    catch (e) { if (GONE.test(errText(e))) await forgetChat(chat); }
+  }
+}
+
+function trashGroup(id){
+  const g = groups.find(g => g.id === id);
+  showModal('Move main folder to Recycle Bin?', `"${g.title}" stays in the Recycle Bin, and in Telegram, until you tap Delete Forever.`, 'Move to Recycle Bin', async () => {
+    setGroupTrash(id, Date.now());
+    if (groupId === id) { groupId = 0; $('group').value = ''; currentFolder = null; inMain = false; }
+  });
+}
+
+async function destroyGroup(chat){
+  try { await (client.deleteSupergroup || client.deleteChannel).call(client, chat); }
+  catch (e) { if (!GONE.test(errText(e))) throw e; }
+  await forgetChat(chat);
+}
+
+let account = null;
+const prefs = () => ({ autoPhotos:false, autoVideos:false, askLarge:false, order:'num', notify:true, covers:true, links:false, ...JSON.parse(localStorage.getItem('telecloud_settings') || '{}') });
+const setPref = (key, value) => localStorage.setItem('telecloud_settings', JSON.stringify({ ...prefs(), [key]:value }));
+
+/* "Numerical first" puts names starting with a digit ahead of the rest; numbers always sort by value. */
+const collator = new Intl.Collator(undefined, { numeric:true, sensitivity:'base' });
+function uploadOrder(a, b){
+  const order = prefs().order;
+  if (order === 'small' || order === 'big')
+    return (order === 'small' ? a.size - b.size : b.size - a.size) || collator.compare(a.name, b.name);
+  const x = /^\d/.test(a.name), y = /^\d/.test(b.name);
+  if (x !== y) return (x ? -1 : 1) * (prefs().order === 'num' ? 1 : -1);
+  return collator.compare(a.name, b.name);
+}
+
+const canPreview = f => prefs()[{ image:'autoPhotos', video:'autoVideos' }[typeOf(f.name)]] === true;
+
+function showSettings(){
+  const on = currentView === 'settings';
+  document.querySelector('main').classList.toggle('in-settings', on);
+  $('settingsView').hidden = !on;
+  if (!on) return;
+  const p = prefs();
+  document.querySelectorAll('[data-pref]').forEach(c => c.checked = p[c.dataset.pref]);
+  showNotifyState();
+  document.querySelectorAll('input[name="order"]').forEach(r => r.checked = r.value === p.order);
+}
+
+/* Trash is grouped into one Recycle Bin per day, timed by the phone's clock. */
+let binDay = null;
+let binPath = [];   // folders opened inside the Recycle Bin: [{ group:true|false, id }]
+const when = x => x.trashedAt || Date.now();
+/* "5 seconds ago", then minutes, hours and days, with no upper limit. */
+function ago(time){
+  const s = Math.max(1, Math.floor((Date.now() - time) / 1000));
+  const [n, unit] = s < 60 ? [s, 'second'] : s < 3600 ? [Math.floor(s / 60), 'minute'] : s < 86400 ? [Math.floor(s / 3600), 'hour'] : [Math.floor(s / 86400), 'day'];
+  return `${n} ${unit}${n === 1 ? '' : 's'} ago`;
+}
+const agoTag = time => `<span data-ago="${time}">${ago(time)}</span>`;
+function binDate(time){
+  const d = new Date(time), month = d.toLocaleString('en-US', { month:'short' });
+  return `${month}${month === 'May' ? '' : '.'} ${d.getDate()},${d.getFullYear()}`;
+}
+/* What is inside a binned folder. Items binned on their own are listed in the bin itself, not here. */
+function binContents(at){
+  const subs = folders.filter(f => !f.trash && (at.group ? f.chat === at.id && !f.parent : f.parent === at.id));
+  const own = files.filter(f => !f.trash && (at.group ? f.chat === at.id && !f.folder : f.folder === at.id));
+  return [
+    ...subs.sort(byName).map(f => ({ kind:'folder', open:'binFolder', id:f.id, name:f.name })),
+    ...own.sort((a, b) => b.modified - a.modified).map(f => ({ x:f, kind:typeOf(f.name), id:f.id, name:f.name }))
+  ];
+}
+const binName = at => (at.group ? groups.find(g => g.id === at.id)?.title : folderById(at.id)?.name) || '';
+function renderBinFolder(q){
+  const at = binPath.at(-1), all = binContents(at);
+  const inside = all.filter(i => i.name.toLowerCase().includes(q) && (typeFilter === 'all' || i.kind === typeFilter));
+  $('pageTitle').textContent = binName(at);
+  $('crumbs').innerHTML = ['Recycle Bin', ...binPath.map(binName)].map(n => `<span>${esc(n)}</span>`).join('<span>/</span>');
+  $('folderBack').hidden = false;
+  $('folderSection').hidden = false;
+  document.querySelector('#folderSection .searchbox').hidden = false;
+  document.querySelector('.panelhead').hidden = false;
+  $('chips').hidden = false;
+  $('fileViewBtn').hidden = false;
+  $('fileViewBtn').textContent = folderView === 'grid' ? '▦ Grid' : '☰ List';
+  $('table').className = 'folders ' + folderView;
+  $('table').hidden = !inside.length;
+  /* no menus here: nothing in the bin can be downloaded */
+  $('table').innerHTML = inside.slice(0, limit()).map(i => {
+    if (i.open) {
+      const count = files.filter(f => f.folder === i.id && !f.trash).length;
+      return card(i.open, i.id, i.name, `${count} file${count === 1 ? '' : 's'}`, '');
+    }
+    return card('', i.id, i.name, `${sizeFmt(i.x.size || 0)}<br>${dateFmt(i.x.modified)}`, '',
+      thumbs.get(i.id) || `<svg class="fico" viewBox="0 0 64 80" aria-hidden="true"><path d="M8 0h32l24 24v48q0 8-8 8H8q-8 0-8-8V8q0-8 8-8z"/></svg>`);
+  }).join('');
+  $('filesHeading').textContent = `Files and Folders (${inside.length})`;
+  $('emptyFiles').hidden = !!inside.length;
+  $('emptyTitle').textContent = all.length ? 'No matching items' : 'This folder is empty';
+  $('emptyText').textContent = '';
+  $('moreBtn').hidden = inside.length <= limit();
+}
+/* Opens a folder in the bin, and reads its file list from Telegram if none is saved on this phone. */
+async function openBin(group, id){
+  binPath.push({ group, id }); $('search').value = ''; typeFilter = 'all';
+  document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('active', b.dataset.type === 'all'));
+  render();
+  const d = group ? null : folderById(id);
+  const chat = group ? id : d?.chat;
+  if (!client || !chat || (d && !d.topic) || binContents({ group, id }).some(i => !i.open)) return;
+  try { await syncFiles(chat, group ? null : id, d?.topic); await refresh(); }
+  catch (e) { console.warn('Could not read the folder', e); }
+}
+function renderTrash(q){
+  const binned = groupTrash();
+  /* leave a folder that was restored or deleted forever */
+  const first = binPath[0];
+  if (first && !(first.group ? binned[first.id] && binName(first) : folderById(first.id)?.trash)) binPath = [];
+  if (binPath.length) return renderBinFolder(q);
+  const items = [
+    ...folders.filter(f => f.trash).map(f => ({ x:f, kind:'folder', act:'trashMenu', id:f.id, name:f.name })),
+    ...groups.filter(g => binned[g.id]).map(g => ({ x:{ trashedAt:binned[g.id] }, kind:'folder', act:'binMenu', id:g.id, name:g.title })),
+    ...files.filter(f => f.trash).map(f => ({ x:f, kind:typeOf(f.name), act:'fileMenu', id:f.id, name:f.name }))
+  ].sort((a, b) => when(b.x) - when(a.x));
+  /* items holds every binned thing here; dates first, then search and filters inside a date */
+  const bins = new Map();
+  for (const i of items) {
+    const day = binDate(when(i.x));
+    if (!bins.has(day)) bins.set(day, []);
+    bins.get(day).push(i);
+  }
+  if (binDay && !bins.has(binDay)) binDay = null;
+  const inside = binDay ? bins.get(binDay).filter(i => String(i.name).toLowerCase().includes(q) && (typeFilter === 'all' || i.kind === typeFilter)) : [];
+  $('folderBack').hidden = !binDay;
+  $('folderSection').hidden = !binDay;
+  document.querySelector('#folderSection .searchbox').hidden = false;
+  document.querySelector('.panelhead').hidden = !bins.size;
+  $('chips').hidden = !binDay;
+  $('fileViewBtn').hidden = false;
+  $('fileViewBtn').textContent = folderView === 'grid' ? '▦ Grid' : '☰ List';
+  $('table').className = 'folders ' + folderView;
+  $('table').hidden = binDay ? !inside.length : !bins.size;
+  const opener = i => i.act === 'trashMenu' ? 'binFolder' : i.act === 'binMenu' ? 'binGroup' : '';
+  const more = i => `<button class="more" data-act="${i.act}" data-id="${i.id}" aria-label="Options for ${esc(i.name)}">⋮</button>`;
+  const details = i => {
+    let info = [];
+    if (i.act === 'binMenu') info = [subCount(i.id)];
+    else if (i.act === 'trashMenu') {
+      const own = files.filter(f => f.folder === i.id);
+      info = [`${own.length} file${own.length === 1 ? '' : 's'}`, sizeFmt(own.reduce((t, f) => t + (f.size || 0), 0))];
+    } else info = [sizeFmt(i.x.size || 0)];
+    return [...info, dateFmt(when(i.x)), agoTag(when(i.x))].join('<br>');
+  };
+  const picture = i => i.kind === 'folder' ? '' : thumbs.get(i.id) || `<svg class="fico" viewBox="0 0 64 80" aria-hidden="true"><path d="M8 0h32l24 24v48q0 8-8 8H8q-8 0-8-8V8q0-8 8-8z"/></svg>`;
+  $('table').innerHTML = binDay
+    ? inside.slice(0, limit()).map(i => card(opener(i), i.id, i.name, details(i), more(i), picture(i))).join('')
+    : [...bins].map(([day, list]) => card('bin', day, `Recycle Bin - ${day}`, `${list.length} item${list.length === 1 ? '' : 's'}<br>${agoTag(when(list[0].x))}`, '')).join('');
+  $('filesHeading').textContent = binDay ? `Files and Folders (${inside.length})` : `Files and Folders (${items.length})`;
+  const empty = binDay ? !inside.length : !bins.size;
+  $('emptyFiles').hidden = !empty;
+  $('emptyTitle').textContent = binDay ? 'No matching items' : 'Recycle Bin is empty';
+  $('emptyText').textContent = '';
+  $('moreBtn').hidden = !binDay || inside.length <= limit();
+}
+/* Counts up every second. Only the text changes, so the list and any open menu stay as they are. */
+setInterval(() => {
+  for (const el of document.querySelectorAll('[data-ago]')) {
+    const text = ago(Number(el.dataset.ago));
+    if (el.textContent !== text) el.textContent = text;
+  }
+}, 1000);
+
+function render(){
+  showSettings();
+  if (currentView !== 'trash' && currentView !== 'starred' && typeFilter === 'folder') {
+    typeFilter = 'all';
+    document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('active', b.dataset.type === 'all'));
+  }
+  const place = currentView === 'home' ? [currentView, groupId, currentFolder, inMain].join('|') : currentView;
+  if (place !== lastPlace) {
+    if (lastPlace) spots.set(lastPlace, { top:globalThis.scrollY || 0, query:lastQuery });
+    const spot = goingBack ? spots.get(place) : null;
+    if (spot) $('search').value = spot.query;
+    scrollTarget = spot?.top || 0;
+    lastPlace = place;
+  }
+  goingBack = false;
+  const q = $('search').value.trim().toLowerCase();
+  document.querySelector('.panelhead').hidden = false;
+  $('chips').hidden = false;
+  const match = x => x.name.toLowerCase().includes(q);
+  const trash = currentView === 'trash', home = currentView === 'home';
+  const atGroups = home && !groupId;
+  const recent = currentView === 'recent';
+  const binned = groupTrash();
+  const mineNow = x => !trash && binned[x.chat] ? false : trash || recent || !x.chat || !groupId || x.chat === groupId;
+  const liveFiles = files.filter(f => mineNow(f) && !f.trash && !inTrash(f.folder));
+  const liveFolders = folders.filter(f => mineNow(f) && !inTrash(f.id));
+  const used = sizeFmt(files.reduce((s,f) => s + f.size, 0));
+
+  $('fileCount').textContent = liveFiles.length;
+  $('folderCount').textContent = liveFolders.length;
+  $('storageUsed').textContent = $('sideUsed').textContent = groupId ? sizeFmt(files.reduce((t, f) => t + (f.chat === groupId ? f.size || 0 : 0), 0)) : used;
+  const titles = { settings:'Settings', recent:'Recent Sub-Folders', starred:'Starred', trash:'Recycle Bin' };
+  $('pageTitle').textContent = titles[currentView] || (currentFolder ? folderName(currentFolder) : inMain ? 'Main chat' : groupName() || 'My Storage');
+
+  const path = [];
+  for (let f = folderById(currentFolder); f; f = folderById(f.parent)) path.unshift(f);
+  $('crumbs').innerHTML = home && groupId
+    ? [`<button data-act="groups">My Storage</button>`, ...(currentFolder || inMain ? [`<button data-act="home">${esc(groupName())}</button>`] : [`<span>${esc(groupName())}</span>`]), ...path.map((f,i) => i < path.length - 1 ? `<button data-act="open" data-id="${f.id}">${esc(f.name)}</button>` : `<span>${esc(f.name)}</span>`)].join('<span>/</span>')
+    : '<span>Tele-Cloud</span>';
+  $('actions').hidden = !home;
+  $('newMain').hidden = !atGroups;
+  $('uploadBtn').hidden = atGroups || (home && !currentFolder && !inMain);
+  $('newFolder').hidden = atGroups || !!currentFolder || inMain;
+  $('stats').hidden = !(home && !atGroups && !currentFolder && !inMain && !q);
+
+  /* Folders: current level, or every match while searching. Trash lists deleted folders. */
+  const shownFolders = trash ? folders.filter(f => mineNow(f) && f.trash && match(f))
+    : home ? liveFolders.filter(f => !inMain && match(f) && (q || (f.parent ?? null) === currentFolder)) : [];
+  if (recent) shownFolders.push(...liveFolders.filter(f => f.used && match(f)));
+  if (currentView === 'starred') shownFolders.push(...folders.filter(f => f.starred && !binned[f.chat] && !inTrash(f.id) && match(f)));
+  shownFolders.sort(recent ? (a, b) => b.used - a.used : folderSorts[folderSort]);
+  $('sortSelect').value = folderSort;
+  $('folderSection').hidden = false;
+  document.querySelector('.folderhead').hidden = !shownFolders.length;
+  $('sortSelect').hidden = atGroups || recent;
+  document.querySelector('.panel').hidden = recent || home && !currentFolder && !inMain && !q;
+  const counts = new Map();
+  const sizes = new Map();
+  for (const x of files) if (!x.trash) {
+    counts.set(x.folder, (counts.get(x.folder) || 0) + 1);
+    sizes.set(x.folder, (sizes.get(x.folder) || 0) + (x.size || 0));
+  }
+  $('folders').className = 'folders ' + folderView;
+  $('viewBtn').textContent = folderView === 'grid' ? '▦ Grid' : '☰ List';
+  $('folders').innerHTML = shownFolders.slice(0, limit()).map(f => {
+    const n = counts.get(f.id) || 0;
+    const sub = [`${n} file${n===1?'':'s'}`, sizeFmt(sizes.get(f.id) || 0), f.made ? dateFmt(f.made) : ''].filter(Boolean).join('<br>');
+    return card(trash ? '' : 'open', f.id, f.name, sub, trash ? `<button class="more" data-act="trashMenu" data-id="${f.id}" aria-label="Options for ${esc(f.name)}">⋮</button>`
+      : `<button class="more" data-act="menu" data-id="${f.id}" aria-label="Options for ${esc(f.name)}">⋮</button>`);
+  }).join('');
+  if (home && groupId && !currentFolder && !inMain && !q) {
+    const n = liveFiles.filter(f => (f.folder ?? null) === null).length;
+    $('folders').innerHTML = card('main', '', 'Main chat', `${n} file${n===1?'':'s'}<br>${sizeFmt(liveFiles.reduce((t, f) => t + ((f.folder ?? null) === null ? f.size || 0 : 0), 0))}`, '') + $('folders').innerHTML;
+    $('folderSection').hidden = false;
+    document.querySelector('.folderhead').hidden = false;
+  }
+  if (trash) {
+    const gone = groups.filter(g => binned[g.id] && g.title.toLowerCase().includes(q));
+    if (gone.length) {
+      $('folders').innerHTML = gone.map(g => card('', g.id, g.title, 'Main folder',
+        `<button class="more" data-act="binMenu" data-id="${g.id}" aria-label="Options">⋮</button>`, coverOf(g))).join('') + $('folders').innerHTML;
+      $('folderSection').hidden = false;
+      document.querySelector('.folderhead').hidden = false;
+    }
+  }
+  if (recent && !shownFolders.length) $('folders').innerHTML = '<p>No recent sub-folders yet.</p>';
+  const mains = currentView === 'starred' ? groups.filter(g => starredGroups().includes(g.id) && !binned[g.id] && String(g.title).toLowerCase().includes(q)) : [];
+  if (mains.length) {
+    $('folderSection').hidden = false;
+    document.querySelector('.folderhead').hidden = false;
+    $('folders').insertAdjacentHTML('afterbegin', mains.map(g => card('starredGroup', g.id, g.title, subCount(g.id), `<button class="more" data-act="groupMenu" data-id="${g.id}" aria-label="Options for ${esc(g.title)}">⋮</button>`, coverOf(g))).join(''));
+  }
+  if (atGroups) {
+    const shown = groups.filter(g => !binned[g.id] && String(g.title).toLowerCase().includes(q));
+    document.querySelector('.folderhead').hidden = !shown.length && !atGroups;
+    $('folders').innerHTML = shown.map(g => card('group', g.id, g.title, subCount(g.id), `<button class="more" data-act="groupMenu" data-id="${g.id}" aria-label="Options for ${esc(g.title)}">⋮</button>`, coverOf(g))).join('');
+  }
+  $('renameBtn').hidden = true;
+  $('deleteBtn').hidden = true;
+  $('deleteBtn').lastChild.textContent = 'Move to Recycle Bin';
+  document.querySelector('.folderhead h2').textContent = atGroups ? 'Main folders' : 'Sub-folders';
+  $('syncBtn').hidden = atGroups;
+
+  let list = trash ? [] : liveFiles.filter(f =>
+    currentView === 'recent' || currentView === 'settings' ? false : currentView === 'starred' ? f.starred : q || (f.folder ?? null) === currentFolder);
+  list = list.filter(f => match(f) && (typeFilter === 'all' || typeOf(f.name) === typeFilter)).sort((a,b) => b.modified - a.modified || (b.msg || 0) - (a.msg || 0));
+
+  $('filesHeading').textContent = (trash ? 'Deleted files' : q ? 'Matching files' : 'Files') + ' (' + list.length + ')';
+  $('folderBack').hidden = !(home && groupId);
+  /* private-group links: t.me/c/<group>/<topic>, where topic 1 is the main chat */
+  const topic = currentFolder ? folderById(currentFolder)?.topic : 1;
+  const link = prefs().links && home && groupId && topic ? `https://t.me/c/${-groupId - 1000000000000}/${topic}` : '';
+  $('chatLink').hidden = !link;
+  $('chatLink').href = link;
+  $('chatLink').textContent = link.replace('https://', '');
+  const cover = home && !currentFolder && !inMain ? coverOf(groups.find(g => g.id === groupId)) : '';
+  $('headCover').hidden = !cover;
+  if (cover && $('headCover').getAttribute('src') !== cover) $('headCover').src = cover;
+  $('table').className = 'grid files ' + folderView;
+  $('fileViewBtn').textContent = folderView === 'grid' ? '▦ Grid' : '☰ List';
+  const page = list.slice(0, limit());
+  $('table').innerHTML = page.map(f => {
+    const kind = typeOf(f.name);
+    return `<div class="tile">
+    <div class="thead"><span class="badge ${kind}">${icon('file')}</span>
+      <div class="fname"><span class="tname" title="${esc(f.name)}">${esc(f.name)}</span><small>${sizeFmt(f.size)} · ${dateFmt(f.modified)}</small></div>
+      <button class="more" data-act="fileMenu" data-id="${f.id}" aria-label="Options for ${esc(f.name)}">⋮</button></div>
+    <div class="sq" data-thumb="${f.id}">${canPreview(f) && thumbs.get(f.id) ? `<img src="${thumbs.get(f.id)}" alt="">` : esc(extOf(f.name).toUpperCase() || 'FILE')}</div></div>`;
+  }).join('');
+  loadThumbs(page);
+  $('moreBtn').hidden = atGroups || Math.max(shownFolders.length, list.length) <= limit();
+  $('table').hidden = !list.length;
+  $('emptyFiles').hidden = !!list.length;
+  if (currentView === 'starred' && (shownFolders.length || mains.length) && !list.length) $('emptyFiles').hidden = true;
+  $('emptyTitle').textContent = q || typeFilter !== 'all' ? 'No matching files' : trash ? 'No deleted files' : currentView === 'starred' ? 'No starred files' : 'No files here yet';
+  lastQuery = $('search').value;
+  if (scrollTarget !== null) {
+    const top = scrollTarget;
+    scrollTarget = null;
+    globalThis.requestAnimationFrame?.(() => scrollTo({ top, behavior:'instant' }));
+  }
+  if (navReady) localStorage.setItem('telecloud_nav_' + db.name, JSON.stringify({ view:currentView, group:groupId, folder:currentFolder, main:inMain, home:homeSpot, back:returnTo }));
+  $('emptyText').textContent = q || typeFilter !== 'all' ? 'Try another search or filter.' : home ? 'Press Upload or drag files onto the page.' : '';
+  document.querySelector('[data-type="folder"]').hidden = !trash && currentView !== 'starred';
+  $('fileViewBtn').hidden = trash;
+  /* Starred shows folders and files together in one box */
+  $('starFolders').innerHTML = '';
+  if (currentView === 'starred') {
+    const showFolders = typeFilter === 'all' || typeFilter === 'folder';
+    if (showFolders) $('starFolders').innerHTML = $('folders').innerHTML;
+    $('starFolders').className = 'folders ' + folderView;
+    $('starFolders').hidden = !$('starFolders').childElementCount;
+    $('folders').innerHTML = '';
+    document.querySelector('.folderhead').hidden = true;
+    const total = list.length + (showFolders ? shownFolders.length + mains.length : 0);
+    $('filesHeading').textContent = `Files and Folders (${total})`;
+    $('table').hidden = !list.length;
+    $('emptyFiles').hidden = !!total;
+    $('emptyTitle').textContent = q || typeFilter !== 'all' ? 'No matching items' : 'Nothing starred yet';
+    $('emptyText').textContent = '';
+  } else $('starFolders').hidden = true;
+  if (trash) { $('folders').innerHTML = ''; document.querySelector('.folderhead').hidden = true; renderTrash(q); }
+}
+
+/* Small previews for photos and videos, loaded one at a time and kept until the page closes. */
+const thumbs = new Map();
+/* The app's own storage for previews, so each is downloaded from Telegram only once. */
+let cacheOpen;
+function cache(mode, run){
+  cacheOpen ||= new Promise((ok, no) => {
+    const r = indexedDB.open('telecloud_previews', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('thumbs');
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  });
+  return cacheOpen.then(d => new Promise((ok, no) => {
+    const r = run(d.transaction('thumbs', mode).objectStore('thumbs'));
+    r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+  }));
+}
+let thumbQueue = [], thumbBusy = false;
+async function loadThumbs(list){
+  list = list.filter(canPreview);
+  thumbQueue = list.filter(f => !thumbs.has(f.id) && ['image','video','audio'].includes(typeOf(f.name)));
+  if (thumbBusy) return;
+  thumbBusy = true;
+  while (thumbQueue.length) {
+    const f = thumbQueue.shift();
+    let url = '';
+    try {
+      if (f.blob) { if (typeOf(f.name) === 'image') url = URL.createObjectURL(f.blob); }
+      else {
+        const key = db.name + '|' + f.id;
+        let blob = await cache('readonly', st => st.get(key)).catch(() => null);
+        if (!blob) {
+          const [m] = await client.getMessages(f.chat, [f.msg]);
+          const x = m?.media, t = x?.getThumbnail?.('m') || x?.thumbnails?.at(-1);
+          if (t) {
+            blob = new Blob([await client.downloadAsBuffer(t)], { type:'image/jpeg' });
+            await cache('readwrite', st => st.put(blob, key)).catch(e => console.warn(e));
+          }
+        }
+        if (blob) url = URL.createObjectURL(blob);
+      }
+    } catch (e) { console.warn('No preview for', f.name, e); }
+    thumbs.set(f.id, url);
+    const el = url && document.querySelector(`[data-thumb="${f.id}"]`);
+    if (el) el.innerHTML = `<img src="${url}" alt="">`;
+  }
+  thumbBusy = false;
+}
+
+function showModal(title, text, button, action, value){
+  $('modalTitle').textContent = title; $('modalText').textContent = text; $('confirmModal').textContent = button;
+  $('modalInput').type = 'text'; $('modalInput').hidden = value === undefined; $('modalInput').value = value || '';
+  $('confirmModal').disabled = false;
+  $('confirmModal').classList.toggle('danger', /Delete|Recycle/.test(button));
+  modalAction = action; $('modalBack').hidden = false;
+  (value === undefined ? $('confirmModal') : $('modalInput')).focus();
+}
+function closeModal(){ $('modalBack').hidden = true; modalAction = null; }
+$('cancelModal').onclick = closeModal;
+$('modalBack').onclick = e => { if (e.target === $('modalBack')) closeModal(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+$('modalForm').onsubmit = async e => {
+  e.preventDefault();
+  const action = modalAction, value = $('modalInput').value.trim();
+  if (!action) return;
+  if (!$('modalInput').hidden && !value) return toast($('modalInput').type === 'password' ? 'Please type the password.' : 'Please type a name.');
+  $('confirmModal').disabled = true;
+  try { await action(value); if (modalAction === action) closeModal(); if (db) await refresh(); }
+  catch (err) { $('confirmModal').disabled = false; fail(err); }
+};
+
+$('renameBtn').onclick = () => actions.rename(currentFolder);
+$('deleteBtn').onclick = () => currentFolder ? actions.trashFolder(currentFolder) : trashGroup(groupId);
+function removeFolder(id){
+  const f = folderById(id);
+  if (f) return showModal('Delete this folder?', `"${f.name}" and every file in it will be permanently deleted from Telegram. This cannot be undone.`, 'Delete Forever', async () => {
+    if (f.topic) try { await client.deleteForumTopicHistory(f.chat, f.topic); }
+    catch (e) { if (!TOPIC_GONE.test(errText(e)) && !GONE.test(errText(e))) throw e; }
+    for (const x of files) if (x.folder === f.id) await del('files', x.id);
+    for (const c of folders) if (c.parent === f.id) await put('folders', { ...c, parent:null });
+    await del('folders', f.id);
+    currentFolder = null;
+  });
+}
+let sheetId = null;
+function sheet(title, id, items){
+  $('fsheetBox').innerHTML = `<b>${esc(title)}</b>` + items.map(([act, label, ic, cls='']) => `<button class="${cls}" data-act="${act}" data-id="${id}">${icon(ic)}${label}</button>`).join('');
+  $('fsheet').hidden = false;
+}
+$('fsheet').onclick = e => {
+  const b = e.target.closest('[data-act]');
+  if (!b && e.target !== $('fsheet')) return;
+  $('fsheet').hidden = true;
+  if (b) Promise.resolve(actions[b.dataset.act](b.dataset.id)).catch(fail);
+};
+$('sheet').onclick = e => {
+  const b = e.target.closest('button');
+  if (!b && e.target !== $('sheet')) return;
+  $('sheet').hidden = true;
+  if (b?.id === 'sheetOpen') Promise.resolve(actions.open(sheetId)).catch(fail);
+  if (b?.id === 'sheetRename') actions.rename(sheetId);
+  if (b?.id === 'sheetStar') {
+    const d = folderById(sheetId);
+    put('folders', { ...d, starred:!d.starred }).then(refresh).then(() => toast(d.starred ? 'Removed from Starred.' : 'Added to Starred.')).catch(fail);
+  }
+  if (b?.id === 'sheetUnrecent') {
+    const d = folderById(sheetId);
+    delete d.used;
+    put('folders', d).then(() => { render(); toast('Removed from Recent.'); }).catch(fail);
+  }
+  if (b?.id === 'sheetDelete') actions.trashFolder(sheetId);
+};
+
+$('newMain').onclick = () => showModal('New Main Folder', 'This creates a private Telegram group with Topics turned on.', 'Create', async title => {
+  const res = await client.call({ _:'channels.createChannel', title, about:'', megagroup:true, forum:true });
+  const c = res.chats[0];
+  if (!c.forum) await client.call({ _:'channels.toggleForum', channel:{ _:'inputChannel', channelId:c.id, accessHash:c.accessHash }, enabled:true, tabs:false });
+  groups.unshift({ id:-(1000000000000 + Number(c.id)), title, made:Date.now() });
+  $('group').insertAdjacentHTML('beforeend', `<option value="${groups[0].id}">${esc(title)}</option>`);
+}, '');
+
+$('newFolder').onclick = () => showModal('Create sub-folder', 'It will be created in this main folder.', 'Create',
+  async name => {
+    needGroup();
+    const m = await client.createForumTopic({ chatId:groupId, title:name });
+    await put('folders', { id:folderId(m.id), chat:groupId, topic:m.id, name, parent:null, trash:false });
+  }, '');
+
+const actions = {
+  home: () => { if (returnTo?.folder) returnTo = null; goingBack = true; go('home'); },
+  binFolder: id => openBin(false, id),
+  binGroup: id => openBin(true, Number(id)),
+  bin: day => { binDay = day; $('search').value = ''; render(); },
+  up: () => { if (currentView === 'trash') { if (binPath.length) { binPath.pop(); $('search').value = ''; return render(); } binDay = null; $('search').value = ''; typeFilter = 'all'; document.querySelectorAll('#chips button').forEach(b => b.classList.toggle('active', b.dataset.type === 'all')); return render(); } goingBack = true;
+    if (returnTo && currentView === 'home' && (returnTo.folder ? !currentFolder || currentFolder === returnTo.folder : groupId === returnTo.chat && !currentFolder && !inMain)) {
+      const { view, group } = returnTo; returnTo = null; groupId = group; $('group').value = groupId || ''; showTab(view); return go(view); }
+    if (inMain) return go('home'); if (!currentFolder) return actions.groups(); $('search').value = ''; currentFolder = folderById(currentFolder)?.parent ?? null; render(); },
+  groups: () => {
+    if (busy) return toast('Please wait for the current upload.');
+    returnTo = null; goingBack = true; groupId = 0; $('group').value = ''; status(''); go('home');
+  },
+  group: id => { if (currentView === 'starred') returnTo = { view:'starred', group:groupId, chat:Number(id) }; groupId = Number(id); $('group').value = id; go('home'); if (!folders.some(f => f.chat === groupId)) return sync(); },
+  main: () => { $('search').value = ''; inMain = true; render(); return sync(); },
+  open: id => {
+    if (currentView === 'recent' || currentView === 'starred') returnTo = { view:currentView, group:groupId, folder:id };
+    if (currentView === 'starred' && folderById(id)?.topic !== undefined) { currentView = 'home'; groupId = folderById(id).chat; $('group').value = groupId; showTab('home'); }
+    if (currentView === 'recent') { currentView = 'home'; groupId = folderById(id).chat; $('group').value = groupId; showTab('home'); }
+    $('search').value = ''; inMain = false; currentFolder = id; touch(id)?.catch(fail); render();
+    if (!files.some(f => f.folder === id)) sync().catch(fail);
+  },
+  rename: id => { const f = folderById(id); showModal('Rename folder', 'Choose a new name.', 'Save', async name => { if (f.topic) await client.editForumTopic({ chatId:f.chat, topicId:f.topic, title:name }); await put('folders', { ...f, name }); }, f.name); },
+  trashFolder: id => showModal('Move folder to Recycle Bin?', `"${folderById(id).name}" and its files stay in the Recycle Bin, and in Telegram, until you tap Delete Forever.`, 'Move to Recycle Bin', async () => {
+    await put('folders', { ...folderById(id), trash:true, trashedAt:Date.now() });
+    currentFolder = null;
+  }),
+  purgeFolder: id => removeFolder(id),
+  restoreFolder: id => showModal('Restore folder?', `"${folderById(id).name}" and its files will move back to where they were.`, 'Restore', async () => {
+    const f = folderById(id);
+    await put('folders', { ...f, trash:false, parent: inTrash(f.parent) ? null : f.parent });
+    toast('Folder restored.');
+  }),
+  download: async id => {
+    const f = files.find(x => x.id === id);
+    let blob = f.blob;
+    if (!blob) {
+      status('Downloading ' + f.name + '…');
+      const [m] = await client.getMessages(f.chat, [f.msg]);
+      if (!m?.media) throw new Error('This file is no longer in Telegram.');
+      blob = new Blob([await client.downloadAsBuffer(m.media)], { type:f.type });
+      status('');
+    }
+    const url = URL.createObjectURL(blob), a = document.createElement('a');
+    a.href = url; a.download = f.name; a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+  },
+  send: async id => {
+    const f = files.find(x => x.id === id);
+    askNotify();
+    try { await sendOne(new File([f.blob], f.name, { type:f.type }), f.folder); }
+    catch (e) { upEnd('Upload stopped.'); throw e; }
+    upEnd('Upload complete');
+    await del('files', id); await refresh(); status(''); toast('Sent to Telegram.');
+  },
+  star: async id => { const f = files.find(x => x.id === id); await put('files', { ...f, starred:!f.starred }); await refresh(); },
+  trash: id => {
+    const f = files.find(x => x.id === id);
+    showModal('Move file to Recycle Bin?', `"${f.name}" stays in the Recycle Bin, and in Telegram, until you tap Delete Forever.`, 'Move to Recycle Bin', async () => { await put('files', { ...f, trash:true, trashedAt:Date.now() }); await touch(f.folder); });
+  },
+  restore: id => showModal('Restore file?', `"${files.find(x => x.id === id).name}" will move back to its folder.`, 'Restore', async () => {
+    const f = files.find(x => x.id === id);
+    for (let d = folderById(f.folder); d; d = folderById(d.parent)) if (d.trash) await put('folders', { ...d, trash:false });
+    await put('files', { ...f, trash:false });
+    toast('File restored.');
+  }),
+  purge: id => {
+    const f = files.find(x => x.id === id);
+    showModal('Delete this file?', `"${f.name}" will be permanently deleted from Telegram. This cannot be undone.`, 'Delete', async () => {
+      if (f.msg) await client.deleteMessagesById(f.chat, [f.msg]);
+      await del('files', id); await touch(f.folder); toast('File deleted.');
+    });
+  },
+  fileMenu: id => {
+    const f = files.find(x => x.id === id);
+    const item = (act, label, ic, cls='') => `<button class="${cls}" data-act="${act}" data-id="${id}">${icon(ic)}${label}</button>`;
+    $('fsheetBox').innerHTML = `<b>${esc(f.name)}</b>` + (currentView === 'trash'
+      ? item('restore', 'Restore', 'undo') + item('purge', 'Delete Forever', 'trash', 'red')
+      : item('download', 'Download', 'down') + item('star', f.starred ? 'Unstar' : 'Star', 'star') + (f.blob ? item('send', 'Send to Telegram', 'up') : '') + item('trash', 'Move to Recycle Bin', 'trash', 'red'));
+    $('fsheet').hidden = false;
+  },
+  trashMenu: id => {
+    const item = (act, label, ic, cls='') => `<button class="${cls}" data-act="${act}" data-id="${id}">${icon(ic)}${label}</button>`;
+    $('fsheetBox').innerHTML = `<b>${esc(folderById(id).name)}</b>` + item('restoreFolder', 'Restore', 'undo') + item('purgeFolder', 'Delete Forever', 'trash', 'red');
+    $('fsheet').hidden = false;
+  },
+  groupMenu: id => sheet(groups.find(g => g.id === Number(id)).title, id, [['group','Open','folder'], ['groupRename','Rename','edit'], ['groupStar', starredGroups().includes(Number(id)) ? 'Unstar' : 'Star', 'star'], ...(prefs().covers ? [['groupCover','Upload Cover Photo','up']] : []), ['groupBin','Move to Recycle Bin','trash','red']]),
+  binMenu: id => sheet(groups.find(g => g.id === Number(id)).title, id, [['groupRestore','Restore','undo'], ['groupPurge','Delete Forever','trash','red']]),
+  groupBin: id => trashGroup(Number(id)),
+  groupStar: id => {
+    const list = starredGroups(), n = Number(id), on = list.includes(n);
+    localStorage.setItem('telecloud_gstar_' + db.name, JSON.stringify(on ? list.filter(x => x !== n) : [...list, n]));
+    render(); toast(on ? 'Removed from Starred.' : 'Added to Starred.');
+  },
+  starredGroup: id => { returnTo = { view:'starred', group:groupId, chat:Number(id) }; currentView = 'home'; showTab('home'); return actions.group(id); },
+  groupCover: id => {
+    const g = groups.find(g => g.id === Number(id));
+    const input = document.createElement('input');
+    input.type = 'file'; input.accept = 'image/jpeg,image/png';
+    input.onchange = async () => {
+      const file = input.files[0];
+      if (!file) return;
+      try {
+        toast('Uploading cover photo…');
+        await client.setChatPhoto({ chatId:g.id, type:'photo', media:file });
+        g.cover = URL.createObjectURL(file);
+        render(); toast('Cover photo updated.');
+      } catch (e) { fail(e); }
+    };
+    input.click();
+  },
+  groupRestore: id => showModal('Restore main folder?', `"${groups.find(g => g.id === Number(id)).title}" and its sub-folders will move back to My Storage.`, 'Restore', async () => { setGroupTrash(Number(id)); toast('Main folder restored.'); }),
+  groupRename: id => {
+    const g = groups.find(g => g.id === Number(id));
+    showModal('Rename main folder', 'This renames the group in Telegram too.', 'Rename', async title => {
+      await client.setChatTitle(g.id, title);
+      g.title = title;
+      const o = $('group').querySelector(`option[value="${g.id}"]`);
+      if (o) o.textContent = title;
+    }, g.title);
+  },
+  groupPurge: id => {
+    const g = groups.find(g => g.id === Number(id));
+    showModal('Delete main folder forever?', `This permanently deletes "${g.title}" with all its sub-folders and files, for every member. Type its name to confirm.`, 'Delete Forever', async typed => {
+      if (typed !== g.title) throw new Error('The name does not match. Nothing was deleted.');
+      await destroyGroup(g.id);
+    }, '');
+  },
+  menu: id => { sheetId = id; $('sheetUnrecent').hidden = currentView !== 'recent'; $('sheetTitle').textContent = folderById(id).name; $('sheetStar').lastChild.textContent = folderById(id).starred ? 'Unstar' : 'Star'; $('sheet').hidden = false; }
+};
+$('app').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b) Promise.resolve(actions[b.dataset.act](b.dataset.id)).catch(fail);
+});
+
+let homeSpot = null;
+/* Switching tabs keeps your place in My Storage. Tapping My Storage again goes to the main folders. */
+function switchTab(view){
+  /* Leaving a folder opened from Recent or Starred: first step back to that list, so My Storage keeps its own place. */
+  if (returnTo && currentView === 'home') {
+    groupId = returnTo.group; $('group').value = groupId || '';
+    currentView = returnTo.view; currentFolder = null; inMain = false; returnTo = null;
+  }
+  if (view === currentView) return view === 'home' ? actions.groups() : go(view);
+  if (currentView === 'home') homeSpot = { group:groupId, folder:currentFolder, main:inMain };
+  currentView = view; currentFolder = null; inMain = false; returnTo = null; goingBack = true; binPath = [];
+  $('search').value = '';
+  if (view === 'home' && homeSpot) {
+    const alive = groups.some(g => g.id === homeSpot.group) && !groupTrash()[homeSpot.group];
+    const d = folderById(homeSpot.folder);
+    groupId = alive ? homeSpot.group : 0;
+    currentFolder = alive && d && !d.trash ? d.id : null;
+    inMain = alive && homeSpot.main;
+    $('group').value = groupId || '';
+    status('');
+  }
+  showTab(view);
+  render();
+}
+
+function go(view){
+  binPath = [];
+  if (binDay) { binDay = null; $('search').value = ''; }
+  inMain = false;
+  currentView = view; currentFolder = null; $('search').value = '';
+  showTab(view);
+  render();
+}
+document.querySelectorAll('.nav button').forEach(b => b.onclick = () => switchTab(b.dataset.view));
+$('chips').onclick = e => {
+  if (!e.target.dataset.type) return;
+  typeFilter = e.target.dataset.type;
+  [...$('chips').children].forEach(b => b.classList.toggle('active', b === e.target));
+  render();
+};
+let typing;
+$('search').oninput = () => { clearTimeout(typing); typing = setTimeout(() => { limits.delete(lastPlace); render(); }, 250); };
+const showMore = () => { if ($('app').hidden || $('moreBtn').hidden) return; limits.set(lastPlace, limit() + PAGE); render(); };
+$('moreBtn').onclick = showMore;
+/* loads the next batch by itself when the bottom is near */
+addEventListener('scroll', () => { if (innerHeight + scrollY > document.documentElement.scrollHeight - 600) showMore(); }, { passive:true });
+$('viewBtn').onclick = $('fileViewBtn').onclick = () => {
+  folderView = folderView === 'grid' ? 'list' : 'grid';
+  localStorage.setItem('telecloud_view', folderView);
+  render();
+};
+$('sortSelect').onchange = () => {
+  folderSort = $('sortSelect').value;
+  localStorage.setItem('telecloud_sort', folderSort);
+  render();
+};
+
+/* ================= Telegram group and topics ================= */
+let navReady = false, groupId = 0, busy = false, groups = [], inMain = false, syncing = false;
+const groupName = () => groups.find(g => g.id === groupId)?.title || '';
+const status = t => $('status').textContent = t;
+const fail = e => { console.error(e); status(''); toast(friendly(e)); };
+const folderId = topic => 'tg_' + groupId + '_' + topic;
+function needGroup(){ if (!groupId) throw new Error('Choose a Telegram group first.'); }
+
+function showGroups(found){
+  $('group').innerHTML = '<option value="">Choose your group</option>' + found.map(g => `<option value="${g.id}">${esc(g.title)}</option>`).join('');
+  groups = found;
+  groupId = 0;
+  const nav = JSON.parse(localStorage.getItem('telecloud_nav_' + db.name) || 'null');
+  if (nav) {
+    currentView = nav.view;
+    homeSpot = nav.home || null;
+    returnTo = nav.back || null;
+    if (found.some(g => g.id === nav.group)) {
+      groupId = nav.group; $('group').value = groupId; inMain = nav.main;
+      currentFolder = folderById(nav.folder) ? nav.folder : null;
+    }
+    showTab(currentView);
+  }
+  navReady = true;
+}
+async function loadGroups(){
+  status('Loading your groups…');
+  const found = [];
+  for await (const d of client.iterDialogs()) {
+    const p = d.peer || d.chat;
+    if (p && (p.isForum || p.raw?.forum) && !p.username && !p.raw?.usernames?.length) found.push({ id:p.id, title:p.title || p.displayName, made:(p.raw?.date || 0) * 1000, photo:p.photo?.small || p.photo?.big });
+  }
+  localStorage.setItem('telecloud_groups_' + db.name, JSON.stringify(found.map(({ id, title, made }) => ({ id, title, made }))));
+  showGroups(found);
+  status(found.length ? '' : 'No private groups with Topics found. In Telegram, create a private group and turn on Topics.');
+  render();
+  syncFolders().catch(fail);
+  loadCovers().catch(fail);
+  checkGone().catch(fail);
+  stampTrash().catch(fail);
+}
+
+/* Reads topics and the files in the open topic (or General) from Telegram. */
+async function sync(){
+  if (!client || !groupId || syncing) return render();
+  const chat = groupId, open = currentFolder;
+  status('Syncing…');
+  try { await syncTopics(chat); }
+  catch (e) {
+    if (!GONE.test(errText(e))) throw e;
+    await forgetChat(chat); status(''); return toast('This group was deleted in Telegram, so it was removed here.');
+  }
+  const topic = folderById(open)?.topic;
+  if (!topic) return status('');
+  await syncFiles(chat, open, topic);
+  await refresh(); status('');
+}
+
+/* Reads the files of one topic, or of the main chat when there is no topic. */
+async function syncFiles(chat, open, topic){
+  const seen = new Set(), params = { chatId:chat, chunkSize:100 };
+  if (topic) params.threadId = topic;
+  for await (const m of client.iterSearchMessages(params)) {
+    const x = m.media;
+    if (!x || !['document','video','audio','voice','photo','sticker'].includes(x.type) || (!topic && m.isTopicMessage)) continue;
+    const id = 'tg_' + chat + '_' + m.id, old = files.find(f => f.id === id);
+    const ext = { photo:'.jpg', video:'.mp4', audio:'.mp3', voice:'.ogg', sticker:'.webp' }[x.type] || '';
+    seen.add(id);
+    await put('files', { starred:false, trash:false, ...old, id, chat, msg:m.id, folder:open, name:x.fileName || x.type + '_' + m.id + ext, size:x.fileSize || 0, type:x.mimeType || '', modified:+new Date(m.date) });
+  }
+  for (const f of files) if (f.chat === chat && f.folder === open && !seen.has(f.id)) await del('files', f.id);
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const FILE_TYPES = ['document','video','audio','voice','photo','sticker'];
+
+/* Waits as long as Telegram asks, with a visible countdown. */
+async function pause(seconds){
+  for (let left = Math.ceil(seconds) + 1; left > 0; left--) {
+    status(`Telegram asks to wait. Sync continues in ${left}s…`);
+    await sleep(1000);
+  }
+}
+
+/* Reads the group's messages once, newest first, and files each into its topic.
+   Stops at what an earlier sync already covered, and resumes where an interrupted one stopped. */
+/* Sync inside a sub-folder reads only that topic. */
+async function syncOne(){
+  if (!client) return toast('You are offline. Connect to the internet to sync.');
+  const id = currentFolder, d = folderById(id);
+  if (syncing || !d?.topic) return;
+  syncing = true; $('syncBtn').disabled = true;
+  try {
+    status(`Syncing ${d.name}…`);
+    for (let tries = 1; ; tries++) {
+      try { await syncFiles(d.chat, id, d.topic); break; }
+      catch (e) {
+        if (!e?.seconds || tries >= 4) throw e;
+        await pause(e.seconds);
+        status(`Syncing ${d.name}…`);
+      }
+    }
+    await refresh();
+    status('Sync complete.');
+  } catch (e) {
+    status('');
+    if (!TOPIC_GONE.test(errText(e))) throw e;
+    await syncTopics(d.chat);
+  } finally { syncing = false; $('syncBtn').disabled = false; }
+}
+
+/* Updates the sub-folder lists of every main folder. Files are not read. */
+let syncingFolders = false, foldersSynced = 0;
+async function syncFolders(){
+  if (!client || syncingFolders) return;
+  syncingFolders = true; foldersSynced = Date.now();
+  try {
+    for (const g of [...groups]) {
+      try { await syncTopics(g.id); }
+      catch (e) {
+        if (GONE.test(errText(e))) await forgetChat(g.id);
+        else console.warn('Could not sync folders of', g.title, e);
+      }
+    }
+  } finally { syncingFolders = false; }
+}
+/* an installed app is often resumed rather than reopened */
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible' || $('app').hidden || !client || busy || syncing) return;
+  if (Date.now() - foldersSynced > 5 * 60000) loadGroups().catch(fail);
+});
+
+async function syncAll(){
+  if (!client) return toast('You are offline. Connect to the internet to sync.');
+  if (syncing || !groupId) return;
+  const chat = groupId, key = `telecloud_sync_${db.name}_${chat}`;
+  syncing = true; $('syncBtn').disabled = true;
+  let lock;
+  try { lock = await navigator.wakeLock?.request('screen'); } catch (e) { console.warn(e); }
+  const mark = JSON.parse(localStorage.getItem(key) || '{}');
+  const done = mark.done || 0;
+  let top = mark.top || 0, low = mark.low || 0, read = 0, added = 0, errors = 0;
+  const save = () => localStorage.setItem(key, JSON.stringify({ done, top, low }));
+  try {
+    for (;;) {
+      try {
+        status('Reading the topic list…');
+        await syncTopics(chat);
+        let known = new Map(files.map(f => [f.id, f]));
+        const params = { chatId:chat, chunkSize:100 };
+        if (low) params.maxId = low;
+        for await (const m of client.iterSearchMessages(params)) {
+          if (m.id <= done) break;
+          top = Math.max(top, m.id);
+          const x = m.media, r = m.raw?.replyTo;
+          const topic = r?.forumTopic ? (r.replyToTopId || r.replyToMsgId) : 0;
+          const folder = topic > 1 ? 'tg_' + chat + '_' + topic : null;
+          if (x && FILE_TYPES.includes(x.type) && (!folder || folderById(folder))) {
+            const id = 'tg_' + chat + '_' + m.id, old = known.get(id);
+            const ext = { photo:'.jpg', video:'.mp4', audio:'.mp3', voice:'.ogg', sticker:'.webp' }[x.type] || '';
+            if (!old) added++;
+            await put('files', { starred:false, trash:false, ...old, id, chat, msg:m.id, folder, name:x.fileName || x.type + '_' + m.id + ext, size:x.fileSize || 0, type:x.mimeType || '', modified:+new Date(m.date) });
+          }
+          low = m.id; errors = 0;
+          if (++read % 100 === 0) {
+            save(); await refresh(); known = new Map(files.map(f => [f.id, f]));
+            status(`Syncing: ${read} messages checked, ${added} new files…`);
+            await sleep(1000);
+          }
+        }
+        break;
+      } catch (e) {
+        save();
+        if (GONE.test(errText(e))) { await forgetChat(chat); status(''); return toast('This group was deleted in Telegram, so it was removed here.'); }
+        const wait = e?.seconds;
+        if (!wait && ++errors >= 4) throw e;
+        await pause(wait || 3);
+      }
+    }
+    localStorage.setItem(key, JSON.stringify({ done:top }));
+    await refresh();
+    status(`Sync complete. ${added} new files.`);
+  } finally {
+    syncing = false; $('syncBtn').disabled = false;
+    lock?.release();
+  }
+}
+
+/* ---------- upload progress in the phone's notification bar ---------- */
+let upJob = null, noticeQueue = Promise.resolve();
+/* Browsers only allow notifications on the website or the installed app, never from a downloaded file. */
+const canNotify = () => !!globalThis.Notification && !!navigator.serviceWorker && /^https?:$/.test(location.protocol);
+const phoneOn = () => prefs().notify && canNotify() && Notification.permission === 'granted';
+function showNotifyState(){
+  $('notifyState').textContent = !prefs().notify ? 'Upload notifications are off.'
+    : !canNotify() ? 'Not available here. Open Tele-Cloud from your website link or the installed app, not from a downloaded file.'
+    : Notification.permission === 'granted' ? 'Upload progress appears in your phone\'s notifications.'
+    : Notification.permission === 'denied' ? 'Blocked by your phone. Allow notifications for this site in your browser or app settings.'
+    : 'Tap Upload or tick this box again, then choose Allow.';
+}
+function askNotify(){
+  if (!prefs().notify || !canNotify() || Notification.permission !== 'default') return;
+  try { Promise.resolve(Notification.requestPermission()).then(showNotifyState).catch(() => {}); } catch (e) {}
+}
+function closeNotices(){
+  noticeQueue = noticeQueue.then(async () => {
+    const reg = await navigator.serviceWorker?.getRegistration();
+    for (const n of await reg?.getNotifications({ tag:'telecloud-upload' }) || []) n.close();
+  }).catch(() => {});
+}
+/* Small pictures for the notification: the folder's cover, else the app icon. */
+async function noticeIcon(cover){
+  if (!cover) return './icons/icon-192.png';
+  try {
+    const img = new Image(); img.src = cover; await img.decode();
+    const c = document.createElement('canvas'); c.width = c.height = 192;
+    const side = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width - side) / 2, (img.height - side) / 2, side, side, 0, 0, 192, 192);
+    return c.toDataURL('image/png');
+  } catch (e) { return './icons/icon-192.png'; }
+}
+/* the little white cloud in the status bar */
+function badgeIcon(){
+  const c = document.createElement('canvas'); c.width = c.height = 96;
+  const g = c.getContext('2d'); g.fillStyle = '#fff';
+  g.scale(3, 3); g.fill(new Path2D('M9 25.5a6.5 6.5 0 0 1-1-12.9A9 9 0 0 1 25 11a7.3 7.3 0 0 1-1 14.5z'));
+  return c.toDataURL('image/png');
+}
+function notify(job, body){
+  if (!phoneOn()) return;
+  noticeQueue = noticeQueue.then(async () => {
+    const reg = await navigator.serviceWorker.getRegistration();
+    await reg?.showNotification('Tele-Cloud', { body, tag:'telecloud-upload', silent:true, icon:await job.icon, badge:badgeIcon() });
+  }).catch(e => console.warn('No notification', e));
+}
+function timeText(seconds){
+  if (!Number.isFinite(seconds)) return 'Calculating time…';
+  const n = Math.max(1, Math.ceil(seconds));
+  const word = (v, unit) => `${v} ${unit}${v === 1 ? '' : 's'}`;
+  if (n < 60) return word(n, 'second') + ' left';
+  if (n < 3600) return word(Math.round(n / 60), 'minute') + ' left';
+  const h = Math.floor(n / 3600), m = Math.floor(n % 3600 / 60);
+  return word(h, 'hour') + (m ? ' ' + word(m, 'minute') : '') + ' left';
+}
+function upStart(file, folder){
+  const g = groups.find(g => g.id === (folderById(folder)?.chat || groupId));
+  const where = `${g?.title || 'My Storage'} / ${folder ? folderName(folder) : 'Main chat'}`;
+  upJob = { name:file.name, size:file.size, where, began:Date.now(), step:-1, told:0, icon:noticeIcon(coverOf(g)) };
+  upProgress(0, file.size);
+}
+function upProgress(sent, total){
+  if (!upJob) return;
+  const pct = sent ? Math.max(1, Math.floor(Math.min(1, sent / total) * 100)) : 0;
+  const seconds = (Date.now() - upJob.began) / 1000;
+  const left = sent >= total && sent ? 'Finishing…' : timeText(sent && seconds >= 1 ? (total - sent) / (sent / seconds) : NaN);
+  /* without phone notifications, one line on screen still shows how far along it is */
+  if (!phoneOn()) return status(`Sending ${upJob.name}: ${pct}% • ${left}`);
+  status('');
+  /* refreshed at each new box, or every 2 seconds */
+  const step = Math.floor(pct / 5);
+  if (step === upJob.step && Date.now() - upJob.told < 2000) return;
+  upJob.step = step; upJob.told = Date.now();
+  const boxes = [...'🟥'.repeat(step) + '⬜'.repeat(20 - step)];
+  notify(upJob, `${upJob.name}\n${upJob.where}\n${sizeFmt(upJob.size)} • ${pct}% • ${left}\n${boxes.slice(0, 10).join('')}\n${boxes.slice(10).join('')}`);
+}
+function upEnd(message){
+  if (!upJob) return;
+  notify(upJob, `${upJob.name}\n${upJob.where}\n${message}`);
+  upJob = null;
+  status('');
+}
+
+async function sendOne(file, folder){
+  needGroup();
+  let dir = folderById(folder);
+  if (dir && !dir.topic) {
+    const m = await client.createForumTopic({ chatId:groupId, title:dir.name });
+    dir = { ...dir, chat:groupId, topic:m.id };
+    await put('folders', dir); await refresh();
+  }
+  const ext = extOf(file.name);
+  let type = 'document';
+  /* photos stay 'document' so Telegram keeps the original quality */
+  if (ext === 'mp4') type = 'video';
+  else if (/^(mp3|m4a|flac)$/.test(ext)) type = 'audio';
+  upStart(file, folder);
+  const m = await client.sendMedia(dir?.chat || groupId, { type, file:file.stream(), fileName:file.name, fileSize:file.size, fileMime:file.type || undefined }, {
+    ...(dir?.topic ? { replyTo:dir.topic } : {}),
+    progressCallback:(up, total) => upProgress(up, total || file.size)
+  });
+  await put('files', { id:'tg_' + (dir?.chat || groupId) + '_' + m.id, chat:dir?.chat || groupId, msg:m.id, folder, name:file.name, size:file.size, type:file.type, modified:Date.now(), starred:false, trash:false });
+  await touch(folder);
+}
+
+async function upload(list){
+  list = [...list].sort(uploadOrder);
+  if (busy) return toast('Please wait for the current upload.');
+  if (!groupId) return toast('Choose a Telegram group first.');
+  busy = true;
+  const folder = currentFolder;
+  let done = 0;
+  try {
+    askNotify();
+    for (const file of list) { await sendOne(file, folder); done++; await refresh(); }
+    upEnd(`Upload complete • ${done} file${done === 1 ? '' : 's'}`);
+    toast(done + ' file(s) sent to Telegram.'); status('');
+  } catch (e) {
+    console.error(e);
+    upEnd(`Upload stopped. Sent ${done} of ${list.length}.`);
+    status(`Sent ${done} of ${list.length}. ${friendly(e)}`);
+  }
+  busy = false;
+}
+$('group').onchange = () => {
+  groupId = Number($('group').value);
+  go('home'); sync().catch(fail);
+};
+$('syncBtn').onclick = () => (currentFolder ? syncOne() : syncAll()).catch(fail);
+$('settingsView').onchange = e => {
+  const c = e.target;
+  if (c.dataset.pref) setPref(c.dataset.pref, c.checked);
+  if (c.dataset.pref === 'notify') { if (c.checked) askNotify(); else closeNotices(); showNotifyState(); }
+  if (c.name === 'order') setPref('order', c.value);
+};
+$('clearPreviews').onclick = () => cache('readwrite', st => st.clear()).then(() => { thumbs.clear(); toast('Saved previews cleared.'); }).catch(fail);
+/* ================= Back-up and Restore ================= */
+const idb = r => new Promise((ok, no) => { r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); });
+const b64 = bytes => { let t = ''; for (let i = 0; i < bytes.length; i += 32768) t += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(t); };
+const unb64 = t => Uint8Array.from(atob(t), c => c.charCodeAt(0));
+/* JSON that keeps binary data, dates and big integers */
+function pack(value){
+  return JSON.stringify(value, function(k, v){
+    const raw = this[k];
+    if (raw instanceof ArrayBuffer) return { $ab:b64(new Uint8Array(raw)) };
+    if (ArrayBuffer.isView(raw)) return { $u8:b64(new Uint8Array(raw.buffer, raw.byteOffset, raw.byteLength)) };
+    if (raw instanceof Date) return { $date:raw.getTime() };
+    if (typeof raw === 'bigint') return { $big:String(raw) };
+    return v;
+  });
+}
+const unpack = text => JSON.parse(text, (k, v) => !v || typeof v !== 'object' ? v
+  : '$ab' in v ? unb64(v.$ab).buffer : '$u8' in v ? unb64(v.$u8) : '$date' in v ? new Date(v.$date) : '$big' in v ? BigInt(v.$big) : v);
+
+async function dumpLogin(){
+  const d = await idb(indexedDB.open(TG_DB)), stores = [];
+  try {
+    for (const name of [...d.objectStoreNames]) {
+      const st = d.transaction(name).objectStore(name);
+      const indexes = [...st.indexNames].map(n => { const i = st.index(n); return { name:n, keyPath:i.keyPath, unique:i.unique, multiEntry:i.multiEntry }; });
+      const [keys, values] = await Promise.all([idb(st.getAllKeys()), idb(st.getAll())]);
+      stores.push({ name, keyPath:st.keyPath, autoIncrement:st.autoIncrement, indexes, keys, values });
+    }
+    if (!stores.length) throw new Error('No saved Telegram login was found. Log out, then log in with "Keep me signed in" ticked.');
+    return pack({ version:d.version, stores });
+  } finally { d.close(); }
+}
+async function loadLogin(text){
+  const { version, stores } = unpack(text);
+  await new Promise((ok, no) => { const r = indexedDB.deleteDatabase(TG_DB); r.onsuccess = ok; r.onerror = () => no(r.error); r.onblocked = () => no(new Error('Close other Tele-Cloud tabs, then try again.')); });
+  const req = indexedDB.open(TG_DB, version);
+  req.onupgradeneeded = () => {
+    for (const s of stores) {
+      const st = req.result.createObjectStore(s.name, { keyPath:s.keyPath, autoIncrement:s.autoIncrement });
+      for (const i of s.indexes) st.createIndex(i.name, i.keyPath, { unique:i.unique, multiEntry:i.multiEntry });
+    }
+  };
+  const d = await idb(req);
+  for (const s of stores) {
+    const t = d.transaction(s.name, 'readwrite'), st = t.objectStore(s.name);
+    s.values.forEach((v, i) => s.keyPath === null ? st.put(v, s.keys[i]) : st.put(v));
+    await new Promise((ok, no) => { t.oncomplete = ok; t.onerror = t.onabort = () => no(t.error); });
+  }
+  d.close();
+}
+const toB64 = blob => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result.split(',')[1]); r.onerror = () => rej(r.error); r.readAsDataURL(blob); });
+const fromB64 = async (text, type) => (await fetch(`data:${type || 'application/octet-stream'};base64,${text}`)).blob();
+async function backupKey(password, salt){
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name:'PBKDF2', salt, iterations:600000, hash:'SHA-256' }, base, { name:'AES-GCM', length:256 }, false, ['encrypt','decrypt']);
+}
+function askPassword(title, text, button, action){
+  showModal(title, text, button, action, '');
+  $('modalInput').type = 'password';
+}
+async function saveBackup(password){
+  const data = { app:'telecloud', user:String(account.id), db:db.name, folders:await all('folders'), files:[], local:{} };
+  for (const f of await all('files')) data.files.push(f.blob ? { ...f, blob:await toB64(f.blob) } : f);
+  for (const k of Object.keys(localStorage)) if (k.startsWith('telecloud_') && ![CREDS_KEY, OWNER_KEY].includes(k) && !k.startsWith(SESSION)) data.local[k] = localStorage.getItem(k);
+  let out = data;
+  if (password) {
+    const creds = JSON.parse(localStorage.getItem(CREDS_KEY) || 'null');
+    if (creds) data.login = { ...creds, dump:await dumpLogin() };
+    const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    const sealed = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, await backupKey(password, salt), new TextEncoder().encode(JSON.stringify(data)));
+    out = { app:'telecloud', salt:await toB64(new Blob([salt])), iv:await toB64(new Blob([iv])), sealed:await toB64(new Blob([sealed])) };
+  }
+  const url = URL.createObjectURL(new Blob([JSON.stringify(out)], { type:'application/json' })), a = document.createElement('a');
+  a.href = url; a.download = `telecloud-backup-${new Date().toISOString().slice(0,10)}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast(data.login ? 'Back-up file created.' : 'Back-up created without your Telegram login.');
+}
+$('makeBackup').onclick = () => {
+  if (!globalThis.crypto?.subtle) return saveBackup('').catch(fail);
+  askPassword('Create back-up', 'Choose a password of at least 8 characters. You need it to restore.', 'Create', async password => {
+    if (password.length < 8) throw new Error('Use at least 8 characters.');
+    await saveBackup(password);
+  });
+};
+async function applyBackup(data){
+  if (data.app !== 'telecloud' || !Array.isArray(data.files)) throw new Error('This is not a Tele-Cloud back-up file.');
+  if (db && String(account.id) !== data.user) throw new Error('This back-up belongs to a different Telegram account.');
+  let owner = localStorage.getItem(OWNER_KEY);
+  if (!owner) { localStorage.setItem(OWNER_KEY, data.user); owner = data.user; }
+  const name = owner === data.user ? 'telecloud_local_demo' : 'telecloud_user_' + data.user;
+  const files_ = [];
+  for (const f of data.files) files_.push(typeof f.blob === 'string' ? { ...f, blob:await fromB64(f.blob, f.type) } : f);
+  const signedIn = db;
+  db = signedIn || await openDB(name);
+  for (const f of data.folders) await put('folders', f);
+  for (const f of files_) await put('files', f);
+  for (const [k, v] of Object.entries(data.local)) if (k.startsWith('telecloud_')) localStorage.setItem(k.replace(data.db, name), v);
+  if (!signedIn && data.login) {
+    await dropClient();
+    await loadLogin(data.login.dump);
+    localStorage.setItem(CREDS_KEY, JSON.stringify({ apiId:data.login.apiId, apiHash:data.login.apiHash }));
+  }
+  toast('Back-up restored. Reloading…');
+  setTimeout(() => location.reload(), 1200);
+}
+document.querySelectorAll('[data-restore]').forEach(b => b.onclick = () => $('backupFile').click());
+$('backupFile').onchange = async () => {
+  const file = $('backupFile').files[0];
+  $('backupFile').value = '';
+  if (!file) return;
+  try {
+    const box = JSON.parse(await file.text());
+    if (!box.sealed) return showModal('Restore back-up?', 'Saved items with the same name will be replaced.', 'Restore', () => applyBackup(box));
+    askPassword('Restore back-up', 'Type the password for this back-up. Saved items will be replaced.', 'Restore', async password => {
+      let data;
+      try {
+        const bytes = async t => new Uint8Array(await (await fromB64(t)).arrayBuffer());
+        const plain = await crypto.subtle.decrypt({ name:'AES-GCM', iv:await bytes(box.iv) }, await backupKey(password, await bytes(box.salt)), await bytes(box.sealed));
+        data = JSON.parse(new TextDecoder().decode(plain));
+      } catch (e) { throw new Error('Wrong password, or the file is damaged.'); }
+      await applyBackup(data);
+    });
+  } catch (e) { console.error(e); toast('Could not read that file.'); }
+};
+
+/* Account Center: filled when the section is opened, so a redraw never overwrites typing. */
+let savedName = '', savedBirthday = '';
+function showAge(){
+  const [y, m, d] = $('acctBirthday').value.split('-').map(Number), now = new Date();
+  if (!y) return $('acctAge').textContent = '';
+  const age = now.getFullYear() - y - (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d) ? 1 : 0);
+  $('acctAge').textContent = age >= 0 ? `(${age} years old)` : '';
+}
+$('acctBirthday').oninput = showAge;
+$('accountBox').ontoggle = async () => {
+  if (!$('accountBox').open) return;
+  $('acctPhoto').innerHTML = $('avatar').innerHTML;
+  $('acctPhone').value = (account?.phoneNumber ? '+' + account.phoneNumber : '').replace(/^\+63(\d{3})(\d{3})(\d{4})$/, '+63 $1 $2 $3');
+  $('acctName').value = savedName || account?.displayName || '';
+  savedName = $('acctName').value;
+  try {
+    const b = (await client.call({ _:'users.getFullUser', id:{ _:'inputUserSelf' } })).fullUser.birthday;
+    savedBirthday = b?.year ? `${b.year}-${String(b.month).padStart(2, '0')}-${String(b.day).padStart(2, '0')}` : '';
+    $('acctBirthday').value = savedBirthday;
+    showAge();
+  } catch (e) { fail(e); }
+};
+$('acctFile').onchange = () => {
+  const file = $('acctFile').files[0];
+  if (!file) return;
+  const img = new Image();
+  img.alt = ''; img.src = URL.createObjectURL(file);
+  $('acctPhoto').replaceChildren(img);
+};
+$('acctSave').onclick = async () => {
+  const name = $('acctName').value.trim(), birthday = $('acctBirthday').value, file = $('acctFile').files[0];
+  if (!name) return toast('Enter a username.');
+  $('acctSave').disabled = true;
+  try {
+    if (name !== savedName) {
+      await client.call({ _:'account.updateProfile', firstName:name, lastName:'' });
+      savedName = name;
+    }
+    if (birthday && birthday !== savedBirthday) {
+      const [year, month, day] = birthday.split('-').map(Number);
+      await client.call({ _:'account.updateBirthday', birthday:{ _:'birthday', day, month, year } });
+      savedBirthday = birthday;
+    }
+    if (file) {
+      await client.setMyProfilePhoto({ type:'photo', media:file });
+      $('avatar').innerHTML = $('acctPhoto').innerHTML;
+      $('acctFile').value = '';
+    }
+    toast('Changes saved.');
+  } catch (e) { fail(e); }
+  finally { $('acctSave').disabled = false; }
+};
+const startDownload = actions.download;
+actions.download = id => {
+  const f = files.find(x => x.id === id);
+  if (!prefs().askLarge || !(f?.size > 100 * 1048576)) return startDownload(id);
+  showModal('Download large file?', `"${f.name}" is ${sizeFmt(f.size)}.`, 'Download', async () => { Promise.resolve(startDownload(id)).catch(fail); });
+};
+
+$('uploadBtn').onclick = () => { $('filePicker').click(); askNotify(); };
+$('filePicker').onchange = async e => { const list = [...e.target.files]; e.target.value = ''; if (list.length) await upload(list); };
+
+/* Drag and drop, only while signed in on My Storage. */
+const canDrop = e => !$('app').hidden && currentView === 'home' && e.dataTransfer.types.includes('Files');
+window.addEventListener('dragover', e => { if (!e.dataTransfer.types.includes('Files')) return; e.preventDefault(); $('drop').hidden = !canDrop(e); });
+window.addEventListener('dragleave', e => { if (!e.relatedTarget) $('drop').hidden = true; });
+window.addEventListener('drop', e => {
+  if (!e.dataTransfer.types.includes('Files')) return;
+  e.preventDefault(); $('drop').hidden = true;
+  if (canDrop(e)) upload([...e.dataTransfer.files]);
+});
+
+restoreSession();
+
+/* ---------- Version Update (Settings). The version number lives only in sw.js. ---------- */
+const canUpdate = 'serviceWorker' in navigator && /^https?:$/.test(location.protocol);
+let latest = null, installing = false;
+
+/* Asks the service worker that is running this app which version it is. */
+async function currentVersion(){
+  const reg = await navigator.serviceWorker.getRegistration();
+  const worker = navigator.serviceWorker.controller || reg?.active;
+  if (!worker) return null;
+  return new Promise(done => {
+    const channel = new MessageChannel(), timer = setTimeout(() => done(null), 3000);
+    channel.port1.onmessage = e => { clearTimeout(timer); done(e.data); };
+    worker.postMessage('GET_VERSION', [channel.port2]);
+  });
+}
+/* Reads the version published on the website, never a saved copy. */
+async function publishedVersion(){
+  const res = await fetch('./sw.js?chk=' + Date.now(), { cache:'no-store' });
+  const found = res.ok && /const\s+VERSION\s*=\s*['"]([^'"]+)['"]/.exec(await res.text());
+  if (!found) throw new Error('unreadable');
+  return found[1];
+}
+async function checkVersion(){
+  if (installing) return;
+  $('updGet').hidden = true;
+  if (!canUpdate) {
+    $('updCheck').hidden = true;
+    $('updStatus').textContent = 'Updates work only when you open Tele-Cloud from your website link or the installed app, not from a downloaded file.';
+    return;
+  }
+  $('updCheck').disabled = true;
+  $('updStatus').textContent = 'Checking…';
+  const now = await currentVersion().catch(() => null);
+  $('verNow').textContent = now || '—';
+  try {
+    latest = await publishedVersion();
+    $('verNew').textContent = latest;
+    const newer = !!now && latest !== now;
+    $('updStatus').textContent = !now ? 'Still setting up. Close and reopen the app, then check again.'
+      : newer ? 'A new version is available.' : 'You have the latest version.';
+    $('updSummary').textContent = newer ? 'Version ' + latest + ' is available' : 'Check for a newer version';
+    $('updGet').hidden = !newer;
+  } catch (e) {
+    $('verNew').textContent = '—';
+    $('updStatus').textContent = 'Could not check. Connect to the internet and try again.';
+  }
+  $('updCheck').disabled = false;
+}
+
+/* Waits until the new version is fully downloaded, then returns its service worker. */
+function downloaded(reg){
+  return new Promise((resolve, reject) => {
+    if (reg.waiting) return resolve(reg.waiting);
+    const worker = reg.installing;
+    if (!worker) return reject(new Error('none'));
+    worker.addEventListener('statechange', () => {
+      if (worker.state === 'installed' || worker.state === 'activated') resolve(worker);
+      else if (worker.state === 'redundant') reject(new Error('failed'));
+    });
+  });
+}
+async function installUpdate(){
+  if (busy || syncing) { $('updStatus').textContent = 'Wait for the upload or sync to finish, then try again.'; return; }
+  installing = true;
+  $('updGet').disabled = $('updCheck').disabled = true;
+  $('updBar').hidden = false; $('updBar').value = 0;
+  $('updStatus').textContent = 'Downloading version ' + latest + '… keep this screen open.';
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (!reg.waiting && !reg.installing) await reg.update();
+    const worker = await downloaded(reg);
+    $('updBar').value = 100;
+    $('updStatus').textContent = 'Installing…';
+    navigator.serviceWorker.addEventListener('controllerchange', () => location.reload(), { once:true });
+    worker.postMessage('SKIP_WAITING');
+    setTimeout(() => location.reload(), 8000);
+  } catch (e) {
+    installing = false;
+    $('updGet').disabled = $('updCheck').disabled = false;
+    $('updBar').hidden = true;
+    $('updStatus').textContent = 'The download did not finish. Check your internet and try again. If you just uploaded the update, wait a few minutes.';
+  }
+}
+$('updCheck').onclick = checkVersion;
+$('updGet').onclick = installUpdate;
+$('updateBox').addEventListener('toggle', () => { if ($('updateBox').open) checkVersion(); });
+if (canUpdate) navigator.serviceWorker.addEventListener('message', e => {
+  if (e.data?.type === 'DL_PROGRESS') $('updBar').value = e.data.pct;
+});
+
+/* ---------- app install, offline copy and required updates (works with sw.js) ---------- */
+let installPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; $('installBtn').hidden = false; });
+window.addEventListener('appinstalled', () => { $('installBtn').hidden = true; });
+$('installBtn').onclick = async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null; $('installBtn').hidden = true;
+};
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  let updating = false;
+  navigator.serviceWorker.addEventListener('message', e => {
+    const m = e.data || {};
+    if (m.type === 'DL_DONE' && !m.quiet) toast('Ready. The app is saved on this device.');
+    if (m.type === 'DL_FAILED') toast('App download failed. Reopen it with internet.');
+    if (m.type === 'UPDATE_REQUIRED' && !updating) {
+      updating = true;
+      /* never cut off an upload or a sync: reload once they are finished */
+      const timer = setInterval(() => { if (!busy && !syncing) { clearInterval(timer); location.reload(); } }, 1000);
+    }
+  });
+  const check = () => navigator.serviceWorker.ready.then(r => r.active?.postMessage('CHECK_UPDATE'));
+  navigator.serviceWorker.register('./sw.js', { updateViaCache:'none' }).then(check).catch(e => console.warn('Offline app not available', e));
+  window.addEventListener('online', check);
+}
+</script>
+</body>
+</html>
